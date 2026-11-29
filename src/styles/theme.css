@@ -1,0 +1,15 @@
+:root {
+  /* KTG Veda Brand Palette */
+  --ktg-primary: #174d32;
+  --ktg-primary-hover: #113b26;
+  --ktg-secondary: #397a50;
+  --ktg-light-green: #e9f1e5;
+  --ktg-cream: #f8f5e9;
+  --ktg-cream-deep: #efeadd;
+  --ktg-white: #ffffff;
+
+  /* Ink & Borders */
+  --ktg-ink-900: #15241c;
+  --ktg-ink-600: #4a5d52;
+  --ktg-border: #dce5d8;
+}
