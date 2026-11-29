@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { BrandMark, MailIcon, MapPinIcon, PhoneIcon } from "@/components/ui/Icons";
-import { SocialLinks } from "@/components/ui/SocialLinks";
+import { BrandMark } from "@/components/ui/Icons";
+import { FooterContactInfo } from "./FooterContactInfo";
 import { NewsletterForm } from "./NewsletterForm";
 
 const QUICK_LINKS = [
@@ -76,30 +76,8 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact & Social */}
-          <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E9F1E5]">
-              Get in Touch
-            </h3>
-            <ul className="space-y-3 text-sm text-white/80">
-              <li className="flex items-start gap-2.5">
-                <MailIcon className="h-4 w-4 mt-0.5 shrink-0 text-[#E9F1E5]" />
-                <span>care@ktgveda.com</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <PhoneIcon className="h-4 w-4 mt-0.5 shrink-0 text-[#E9F1E5]" />
-                <span>+91 98765 43210</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <MapPinIcon className="h-4 w-4 mt-0.5 shrink-0 text-[#E9F1E5]" />
-                <span>Herbal Wellness House, Jaipur, Rajasthan</span>
-              </li>
-            </ul>
-
-            <div className="pt-2">
-              <SocialLinks variant="dark" />
-            </div>
-          </div>
+          {/* Contact & Social (fetched from Admin Settings) */}
+          <FooterContactInfo />
         </div>
 
         {/* Bottom Copyright */}

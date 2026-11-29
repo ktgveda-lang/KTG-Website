@@ -21,8 +21,8 @@ export function AuthLayout({
   illustrationSubtext,
 }: AuthLayoutProps) {
   return (
-    <section className="min-h-[calc(100vh-5rem)] bg-[#F8F5E9] px-4 py-8 sm:py-12 flex items-center justify-center">
-      <div className="w-full max-w-5xl overflow-hidden rounded-3xl border border-[#DCE5D8] bg-white shadow-sm grid grid-cols-1 lg:grid-cols-12 animate-fade-up">
+    <section className="min-h-screen bg-[#F8F5E9] px-4 py-6 sm:px-6 sm:py-10 lg:px-8 2xl:px-12 flex items-center justify-center">
+      <div className="w-full max-w-5xl xl:max-w-6xl 2xl:max-w-7xl overflow-hidden rounded-3xl border border-[#DCE5D8] bg-white shadow-sm grid grid-cols-1 lg:grid-cols-12 animate-fade-up">
         {/* Left Botanical Panel */}
         <div className="lg:col-span-6 p-3 sm:p-4 lg:p-4 bg-white">
           <div className="h-full overflow-hidden rounded-2xl">
