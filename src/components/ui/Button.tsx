@@ -1,5 +1,8 @@
+"use client";
+
+import { motion, type HTMLMotionProps } from "motion/react";
 import Link from "next/link";
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
+import type { AnchorHTMLAttributes, ReactNode } from "react";
 
 type Variant = "primary" | "secondary" | "outline" | "ghost";
 type Size = "sm" | "md" | "lg";
@@ -12,7 +15,7 @@ interface BaseProps {
 }
 
 type ButtonAsButton = BaseProps &
-  ButtonHTMLAttributes<HTMLButtonElement> & {
+  Omit<HTMLMotionProps<"button">, "children"> & {
     href?: undefined;
   };
 
@@ -48,7 +51,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const classes = [
-    "inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-wide transition-all duration-200",
+    "inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-wide transition-colors duration-200",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#397A50]",
     "disabled:opacity-50 disabled:pointer-events-none cursor-pointer",
     VARIANT_CLASSES[variant],
@@ -59,15 +62,29 @@ export function Button({
   if ("href" in props && props.href !== undefined) {
     const { href, ...rest } = props;
     return (
-      <Link href={href} className={classes} {...rest}>
-        {children}
-      </Link>
+      <motion.span
+        whileHover={{ y: -1 }}
+        whileTap={{ scale: 0.98 }}
+        transition={{ duration: 0.15 }}
+        className="inline-flex"
+      >
+        <Link href={href} className={classes} {...rest}>
+          {children}
+        </Link>
+      </motion.span>
     );
   }
 
   return (
-    <button type="button" className={classes} {...(props as ButtonHTMLAttributes<HTMLButtonElement>)}>
+    <motion.button
+      whileHover={{ y: -1 }}
+      whileTap={{ scale: 0.98 }}
+      transition={{ duration: 0.15 }}
+      type="button"
+      className={classes}
+      {...(props as Omit<HTMLMotionProps<"button">, "children">)}
+    >
       {children}
-    </button>
+    </motion.button>
   );
 }

@@ -21,7 +21,10 @@ const contactSchema = z.object({
   phone: z
     .string()
     .trim()
-    .regex(/^\+?\d{10,15}$/, "Enter a valid 10 to 15 digit mobile number"),
+    .regex(
+      /^(?:\+91[\s-]?|91[\s-]?|0)?[6-9]\d{9}$/,
+      "Enter a valid 10-digit Indian mobile number (e.g. +91 9876543210)",
+    ),
   subject: z.string().trim().min(2, "Subject is required"),
   enquiryType: z.enum(ENQUIRY_TYPES),
   message: z.string().trim().min(10, "Message must be at least 10 characters"),
@@ -127,7 +130,7 @@ export function ContactForm() {
                 autoComplete="name"
                 value={name}
                 onChange={(e) => setName(filterNameInput(e.target.value))}
-                placeholder="Your full name"
+                placeholder="e.g. Rajesh Sharma"
                 aria-invalid={Boolean(fieldErrors.name)}
                 className={inputClass(Boolean(fieldErrors.name))}
               />
@@ -147,7 +150,7 @@ export function ContactForm() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
+                placeholder="e.g. rajesh@example.in"
                 aria-invalid={Boolean(fieldErrors.email)}
                 className={inputClass(Boolean(fieldErrors.email))}
               />
@@ -170,7 +173,7 @@ export function ContactForm() {
                 autoComplete="tel"
                 value={phone}
                 onChange={(e) => setPhone(filterPhoneInput(e.target.value))}
-                placeholder="+919876543210"
+                placeholder="+91 98765 43210"
                 aria-invalid={Boolean(fieldErrors.phone)}
                 className={inputClass(Boolean(fieldErrors.phone))}
               />
@@ -208,7 +211,7 @@ export function ContactForm() {
               type="text"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              placeholder="How can we help?"
+              placeholder="e.g. Enquiry about Jamun Beej Churna"
               aria-invalid={Boolean(fieldErrors.subject)}
               className={inputClass(Boolean(fieldErrors.subject))}
             />
@@ -226,7 +229,7 @@ export function ContactForm() {
               rows={5}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Write your message here..."
+              placeholder="Write your query about Ayurvedic churna, dosage, or order..."
               aria-invalid={Boolean(fieldErrors.message)}
               className={`mt-2 w-full rounded-xl border bg-[#F8F5E9]/55 px-4 py-3 text-base text-[#15241C] placeholder:text-[#4A5D52]/65 outline-none transition focus:bg-white focus:border-[#397A50] ${
                 fieldErrors.message ? "border-red-400" : "border-[#DCE5D8]"

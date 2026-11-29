@@ -36,6 +36,24 @@ export function AuthLayout({
         {/* Right Form Panel */}
         <div className="lg:col-span-6 flex flex-col justify-center px-6 py-8 sm:px-10 sm:py-10 lg:px-12">
           <div className="mx-auto w-full max-w-sm">
+            <div className="mb-4 flex justify-start">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE5D8] bg-[#F8F5E9]/70 px-3.5 py-1.5 text-xs font-semibold text-[#174D32] transition hover:bg-[#E9F1E5]"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  className="h-3.5 w-3.5"
+                >
+                  <path d="M19 12H5M11 6l-6 6 6 6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span>Back to Home</span>
+              </Link>
+            </div>
+
             <div className="text-center">
               <Link
                 href="/"

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ArrowRightIcon, LeafIcon } from "@/components/ui/Icons";
+import { FadeIn, RevealText } from "@/components/ui/Motion";
 
 export function HeroSection() {
   return (
@@ -19,29 +20,37 @@ export function HeroSection() {
       <Container className="relative">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Editorial Column */}
-          <div className="lg:col-span-6 space-y-6 animate-fade-up">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#DCE5D8] bg-[#E9F1E5] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#174D32]">
-              <LeafIcon className="h-3.5 w-3.5 text-[#397A50]" />
-              <span>Pure Ayurvedic Formulations</span>
-            </div>
+          <div className="lg:col-span-6 space-y-6">
+            <RevealText delay={0}>
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#DCE5D8] bg-[#E9F1E5] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#174D32]">
+                <LeafIcon className="h-3.5 w-3.5 text-[#397A50]" />
+                <span>Pure Ayurvedic Formulations</span>
+              </div>
+            </RevealText>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#174D32] leading-[1.1]">
-              Ancient Wisdom for Mindful Modern Wellness.
-            </h1>
+            <RevealText delay={0.08}>
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#174D32] leading-[1.1]">
+                Ancient Wisdom for Mindful Modern Wellness.
+              </h1>
+            </RevealText>
 
-            <p className="max-w-xl text-base sm:text-lg text-[#4A5D52] leading-relaxed">
-              KTG Veda brings classical Ayurvedic medicine and thoughtfully sourced botanical remedies into daily rituals—crafted for balance, vitality, and natural restoration.
-            </p>
+            <RevealText delay={0.14}>
+              <p className="max-w-xl text-base sm:text-lg text-[#4A5D52] leading-relaxed">
+                KTG Veda brings classical Ayurvedic medicine and thoughtfully sourced botanical remedies into daily rituals—crafted for balance, vitality, and natural restoration.
+              </p>
+            </RevealText>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-              <Button href="/products" variant="primary" size="lg">
-                Explore Products
-                <ArrowRightIcon className="h-4 w-4" />
-              </Button>
-              <Button href="/about" variant="outline" size="lg">
-                Know Our Story
-              </Button>
-            </div>
+            <RevealText delay={0.2}>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                <Button href="/products" variant="primary" size="lg">
+                  Explore Products
+                  <ArrowRightIcon className="h-4 w-4" />
+                </Button>
+                <Button href="/about" variant="outline" size="lg">
+                  Know Our Story
+                </Button>
+              </div>
+            </RevealText>
 
             <div className="pt-4 border-t border-[#DCE5D8] grid grid-cols-3 gap-4 max-w-md text-left">
               <div>
@@ -60,7 +69,7 @@ export function HeroSection() {
           </div>
 
           {/* Right Visual Column */}
-          <div className="lg:col-span-6 animate-fade-up-delay">
+          <FadeIn delay={0.15} className="lg:col-span-6">
             <div className="relative mx-auto max-w-xl lg:max-w-none">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-[#DCE5D8] bg-[#E9F1E5] shadow-lg">
                 <Image
@@ -88,7 +97,7 @@ export function HeroSection() {
                 </div>
               </div>
             </div>
-          </div>
+          </FadeIn>
         </div>
       </Container>
     </section>

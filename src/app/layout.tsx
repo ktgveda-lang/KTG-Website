@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { MotionProvider } from "@/components/providers/MotionProvider";
 import { AuthProvider } from "@/context/AuthContext";
 import "./globals.css";
 
@@ -89,7 +90,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
         />
         <AuthProvider>
-          <SiteShell>{children}</SiteShell>
+          <MotionProvider>
+            <SiteShell>{children}</SiteShell>
+          </MotionProvider>
         </AuthProvider>
       </body>
     </html>

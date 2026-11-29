@@ -107,7 +107,7 @@ export default function SignupPage() {
             autoComplete="name"
             value={fullname}
             onChange={(e) => setFullname(e.target.value)}
-            placeholder="Your full name"
+            placeholder="e.g. Priya Sharma"
             error={fieldErrors.fullname}
           />
 
@@ -118,7 +118,7 @@ export default function SignupPage() {
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
+            placeholder="e.g. priya@example.in"
             error={fieldErrors.email}
           />
 

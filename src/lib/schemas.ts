@@ -26,7 +26,10 @@ export const signupSchema = z
       .string()
       .trim()
       .optional()
-      .refine((v) => !v || /^[+\d\s()-]{7,20}$/.test(v), "Enter a valid mobile number"),
+      .refine(
+        (v) => !v || /^(?:\+91[\s-]?|91[\s-]?|0)?[6-9]\d{9}$/.test(v),
+        "Enter a valid 10-digit Indian mobile number (e.g. +91 9876543210)",
+      ),
     password: passwordField,
     confirmPassword: z.string().min(1, "Please confirm your password"),
     acceptTerms: z.boolean().refine((val) => val === true, {
