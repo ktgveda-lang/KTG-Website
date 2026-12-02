@@ -1,13 +1,11 @@
 "use client"
 
-import { Suspense, lazy } from "react"
+import React, { Suspense, lazy } from "react"
 import { HeroSection } from "@/components/home/HeroSection"
 import ErrorBoundary from "@/components/ui/ErrorBoundary"
 import Spinner from "@/components/ui/Spinner"
 
-
-
-// Lazy‑load heavy sections
+// Lazy‑load heavy sections (using the @ alias)
 const FeaturedProducts = lazy(() => import("@/components/home/FeaturedProducts"))
 const WhyChoose = lazy(() => import("@/components/home/WhyChoose"))
 const About = lazy(() => import("@/components/home/About"))

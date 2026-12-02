@@ -35,43 +35,43 @@ export function PolicyPageView({ slug, fallbackTitle }: PolicyPageViewProps) {
 
   const cleanHtml = page?.content
     ? sanitizeHtml(page.content, {
-        allowedTags: [
-          "h1",
-          "h2",
-          "h3",
-          "h4",
-          "p",
-          "br",
-          "ul",
-          "ol",
-          "li",
-          "strong",
-          "b",
-          "em",
-          "i",
-          "u",
-          "a",
-          "blockquote",
-          "table",
-          "thead",
-          "tbody",
-          "tr",
-          "th",
-          "td",
-          "span",
-        ],
-        allowedAttributes: {
-          a: ["href", "target", "rel"],
-        },
-      })
+      allowedTags: [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "p",
+        "br",
+        "ul",
+        "ol",
+        "li",
+        "strong",
+        "b",
+        "em",
+        "i",
+        "u",
+        "a",
+        "blockquote",
+        "table",
+        "thead",
+        "tbody",
+        "tr",
+        "th",
+        "td",
+        "span",
+      ],
+      allowedAttributes: {
+        a: ["href", "target", "rel"],
+      },
+    })
     : "";
 
   const updatedDate = page?.updatedAt
     ? new Date(page.updatedAt).toLocaleDateString("en-IN", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      })
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    })
     : null;
 
   return (
@@ -82,7 +82,7 @@ export function PolicyPageView({ slug, fallbackTitle }: PolicyPageViewProps) {
           className="absolute inset-0 bg-[url('/images/hero-ayurveda.jpg')] bg-cover bg-center opacity-20"
         />
         <Container className="relative">
-          <div className="mx-auto max-w-3xl text-center">
+          <div className="mx-auto max-w-6xl text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#E9F1E5]">
               <LeafIcon className="h-3.5 w-3.5 text-[#B7E4C7]" />
               <span>KTG Veda Policy</span>
@@ -101,7 +101,7 @@ export function PolicyPageView({ slug, fallbackTitle }: PolicyPageViewProps) {
 
       <section className="py-10 sm:py-14">
         <Container>
-          <div className="mx-auto max-w-3xl rounded-3xl border border-[#DCE5D8] bg-white p-6 sm:p-10 shadow-sm">
+          <div className="mx-auto max-w-6xl rounded-3xl border border-[#DCE5D8] bg-white p-6 sm:p-10 shadow-sm">
             {loading ? (
               <div className="space-y-4">
                 <div className="h-6 w-48 animate-pulse rounded bg-[#E9F1E5]" />

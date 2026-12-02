@@ -21,9 +21,9 @@ export default function Ingredients() {
 
   useEffect(() => {
     // Re‑use the featured products endpoint – it includes ingredientCards
-    Api<Product[]>("get", "/products/featured")
+    Api("get", "/products/featured")
       .then((data) => {
-        const all = data.flatMap((p) => p.ingredientCards || [])
+        const all = data?.data?.data?.flatMap((p) => p.ingredientCards || [])
         // Deduplicate by title
         const uniq: Record<string, IngredientCard> = {}
         all.forEach((c) => {
