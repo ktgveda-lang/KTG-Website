@@ -73,6 +73,7 @@ export function HeroSection() {
                     alt="KTG Veda Ayurvedic amber apothecary bottles surrounded by fresh tulsi leaves, turmeric roots, and botanical mortar"
                     fill
                     priority
+                    fetchPriority="high"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
