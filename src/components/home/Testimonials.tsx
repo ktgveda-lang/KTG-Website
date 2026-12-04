@@ -44,8 +44,8 @@ export default function Testimonials() {
         const list = res?.data?.data || [];
         if (active) setReviews(list);
       })
-      .catch((err) => {
-        console.error("Failed to fetch approved reviews:", err);
+      .catch(() => {
+        // Hide quietly if reviews cannot be fetched
       });
 
     return () => {

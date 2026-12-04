@@ -158,11 +158,8 @@ export function Navbar() {
       </Container>
 
       {/* Mobile Navigation Drawer */}
-      <div
-        className={`lg:hidden overflow-hidden transition-all duration-300 ease-out border-t border-[#DCE5D8] bg-[#F8F5E9] ${
-          mobileOpen ? "max-h-80 opacity-100" : "max-h-0 opacity-0 border-t-transparent"
-        }`}
-      >
+      {mobileOpen && (
+        <div className="lg:hidden border-t border-[#DCE5D8] bg-[#F8F5E9]">
         <Container className="py-4">
           <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
             {NAV_LINKS.map((link) => {
@@ -185,6 +182,7 @@ export function Navbar() {
           </nav>
         </Container>
       </div>
+      )}
     </header>
   );
 }

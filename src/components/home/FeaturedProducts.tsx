@@ -57,8 +57,7 @@ export default function FeaturedProducts() {
         if (active) {
           setProducts(list.slice(0, 2));
         }
-      } catch (err) {
-        console.error("Failed to fetch featured products:", err);
+      } catch {
         if (active) {
           setError("Unable to load featured products right now.");
         }

@@ -34,8 +34,8 @@ export default function SpecialOffers() {
         const list = res?.data?.data || [];
         if (active) setOffers(list);
       })
-      .catch((err) => {
-        console.error("Failed to fetch active offers:", err);
+      .catch(() => {
+        // Hide quietly if offers cannot be fetched
       });
 
     return () => {

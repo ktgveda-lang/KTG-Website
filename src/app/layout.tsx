@@ -106,6 +106,10 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={`${displayFont.variable} ${sansFont.variable}`}>
+      <head>
+        <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://ktg-backend.onrender.com" crossOrigin="anonymous" />
+      </head>
       <body className="min-h-screen bg-[#F8F5E9] text-[#15241C]">
         <script
           type="application/ld+json"

@@ -52,9 +52,9 @@ export function Footer() {
 
           {/* Quick Links */}
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E9F1E5]">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E9F1E5]">
               Explore
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-white/80">
               {QUICK_LINKS.map((item) => (
                 <li key={item.href}>
@@ -68,9 +68,9 @@ export function Footer() {
 
           {/* Policies */}
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E9F1E5]">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E9F1E5]">
               Policies
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-white/80">
               {POLICY_LINKS.map((item) => (
                 <li key={item.href}>
@@ -87,7 +87,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright */}
-        <div className="mt-12 border-t border-white/15 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/70">
+        <div className="mt-12 border-t border-white/15 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/85">
           <p>&copy; 2026 KTG Veda. All rights reserved.</p>
           <p>Crafted with pure botanical integrity.</p>
         </div>

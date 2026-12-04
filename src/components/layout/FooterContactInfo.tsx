@@ -24,9 +24,9 @@ export function FooterContactInfo() {
 
   return (
     <div className="lg:col-span-3 space-y-4">
-      <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E9F1E5]">
+      <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E9F1E5]">
         Get in Touch
-      </h3>
+      </h2>
       <ul className="space-y-3 text-sm sm:text-base text-white/90">
         {info.contactEmail && (
           <li className="flex items-start gap-2.5">

@@ -60,8 +60,8 @@ export default function Ingredients() {
         if (active) {
           setIngredients(Object.values(uniq).slice(0, 6));
         }
-      } catch (e) {
-        console.error("Failed to load ingredients", e);
+      } catch {
+        // Keep section hidden on transient fetch error
       }
     };
 
