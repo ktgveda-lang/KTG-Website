@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Api } from "@/lib/api";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { SkeletonBox } from "@/components/ui/Skeleton";
 import { useAuth } from "@/context/AuthContext";
 
 interface OrderItemSummary {
@@ -61,8 +62,20 @@ export default function AccountPage() {
 
   if (loading || !isAuthenticated || !user) {
     return (
-      <section className="min-h-[60vh] flex items-center justify-center bg-[#F8F5E9] px-4 py-12">
-        <div className="h-8 w-8 animate-spin rounded-full border-3 border-[#E9F1E5] border-t-[#174D32]" />
+      <section className="bg-[#F8F5E9] py-12 sm:py-16">
+        <Container className="space-y-8">
+          <div className="mx-auto max-w-3xl rounded-3xl border border-[#DCE5D8] bg-white p-6 sm:p-10 space-y-5">
+            <SkeletonBox className="h-8 w-56" />
+            <SkeletonBox className="h-5 w-full" />
+            <SkeletonBox className="h-5 w-4/5" />
+            <SkeletonBox className="h-5 w-2/3" />
+          </div>
+          <div className="mx-auto max-w-3xl rounded-3xl border border-[#DCE5D8] bg-white p-6 sm:p-10 space-y-4">
+            <SkeletonBox className="h-7 w-40" />
+            <SkeletonBox className="h-24 w-full rounded-2xl" />
+            <SkeletonBox className="h-24 w-full rounded-2xl" />
+          </div>
+        </Container>
       </section>
     );
   }
@@ -122,7 +135,10 @@ export default function AccountPage() {
           </div>
 
           {ordersLoading ? (
-            <p className="text-sm text-[#4A5D52]">Loading your orders...</p>
+            <div className="space-y-3">
+              <SkeletonBox className="h-24 w-full rounded-2xl" />
+              <SkeletonBox className="h-24 w-full rounded-2xl" />
+            </div>
           ) : orders.length === 0 ? (
             <p className="text-sm text-[#4A5D52]">
               You haven&apos;t placed any orders yet.

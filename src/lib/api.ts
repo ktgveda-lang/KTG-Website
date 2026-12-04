@@ -70,9 +70,15 @@ function toApiError(error: unknown): ApiError {
 
   const { status, data } = error.response;
   const body = (data ?? {}) as Record<string, unknown>;
+  const nested =
+    body.data && typeof body.data === "object"
+      ? (body.data as Record<string, unknown>)
+      : {};
   const message =
     (typeof body.message === "string" && body.message) ||
+    (typeof nested.message === "string" && nested.message) ||
     (typeof body.error === "string" && body.error) ||
+    (typeof nested.error === "string" && nested.error) ||
     "Something went wrong. Please try again.";
 
   return new ApiError(message, status, undefined, data);

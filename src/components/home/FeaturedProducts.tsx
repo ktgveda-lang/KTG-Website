@@ -5,6 +5,7 @@ import { Api } from "@/lib/api";
 import { Container } from "@/components/ui/Container";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ProductGridSkeleton } from "@/components/ui/Skeleton";
 
 interface Product {
   _id: string;
@@ -83,13 +84,8 @@ export default function FeaturedProducts() {
           />
 
           {loading ? (
-            <div className="mt-10 grid gap-8 md:grid-cols-2 max-w-5xl mx-auto">
-              {[0, 1].map((idx) => (
-                <div
-                  key={idx}
-                  className="h-[420px] rounded-2xl border border-[#DCE5D8] bg-[#F8F5E9]/60 animate-pulse"
-                />
-              ))}
+            <div className="mt-10">
+              <ProductGridSkeleton count={2} />
             </div>
           ) : error ? (
             <p className="mt-10 text-center text-sm text-red-600">{error}</p>

@@ -6,6 +6,7 @@ import { Api } from "@/lib/api";
 import { getProductPricing, type ProductDetail } from "@/lib/products";
 import { Container } from "@/components/ui/Container";
 import { ProductCard } from "@/components/ui/ProductCard";
+import { ProductGridSkeleton } from "@/components/ui/Skeleton";
 import { LeafIcon } from "@/components/ui/Icons";
 import CenteredToast from "@/components/ui/CenteredToast";
 
@@ -94,14 +95,7 @@ export function ShopView() {
       <section className="py-16 sm:py-20 bg-white">
         <Container>
           {loading ? (
-            <div className="mx-auto max-w-5xl grid gap-8 md:grid-cols-2">
-              {[0, 1].map((idx) => (
-                <div
-                  key={idx}
-                  className="h-[440px] rounded-2xl border border-[#DCE5D8] bg-[#F8F5E9]/60 animate-pulse"
-                />
-              ))}
-            </div>
+            <ProductGridSkeleton count={2} />
           ) : error ? (
             <div className="mx-auto max-w-lg rounded-2xl border border-red-200 bg-red-50 p-8 text-center">
               <p className="text-sm font-medium text-red-700">{error}</p>

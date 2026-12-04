@@ -55,7 +55,7 @@ export default function Testimonials() {
 
   if (!reviews.length) return null;
 
-  const pageSize = 4;
+  const pageSize = 8;
   const totalPages = Math.ceil(reviews.length / pageSize);
   const visible = reviews.slice(pageIndex * pageSize, pageIndex * pageSize + pageSize);
 
