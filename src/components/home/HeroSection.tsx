@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ArrowRightIcon, LeafIcon } from "@/components/ui/Icons";
-import { FadeIn, RevealText } from "@/components/ui/Motion";
+import { FadeIn, FloatGentle, ImageReveal, RevealText } from "@/components/ui/Motion";
 
 export function HeroSection() {
   return (
@@ -71,31 +71,35 @@ export function HeroSection() {
           {/* Right Visual Column */}
           <FadeIn delay={0.15} className="lg:col-span-6">
             <div className="relative mx-auto max-w-xl lg:max-w-none">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-[#DCE5D8] bg-[#E9F1E5] shadow-lg">
-                <Image
-                  src="/images/hero-ayurveda.jpg"
-                  alt="KTG Veda Ayurvedic amber apothecary bottles surrounded by fresh tulsi leaves, turmeric roots, and botanical mortar"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
+              <ImageReveal delay={0.12}>
+                <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-[#DCE5D8] bg-[#E9F1E5] shadow-lg">
+                  <Image
+                    src="/images/hero-ayurveda.jpg"
+                    alt="KTG Veda Ayurvedic amber apothecary bottles surrounded by fresh tulsi leaves, turmeric roots, and botanical mortar"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+              </ImageReveal>
 
               {/* Subtle floating botanical badge */}
-              <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:left-6 rounded-2xl border border-[#DCE5D8] bg-white/95 backdrop-blur-sm px-5 py-3.5 shadow-sm flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E9F1E5] text-[#174D32]">
-                  <LeafIcon className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#397A50]">
-                    Holistic Purity
-                  </p>
-                  <p className="text-sm font-medium text-[#15241C]">
-                    Honest herbs, traditional preparation
-                  </p>
+              <FloatGentle className="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:left-6">
+                <div className="rounded-2xl border border-[#DCE5D8] bg-white/95 backdrop-blur-sm px-5 py-3.5 shadow-sm flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E9F1E5] text-[#174D32]">
+                    <LeafIcon className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#397A50]">
+                      Holistic Purity
+                    </p>
+                    <p className="text-sm font-medium text-[#15241C]">
+                      Honest herbs, traditional preparation
+                    </p>
+                  </div>
                 </div>
-              </div>
+              </FloatGentle>
             </div>
           </FadeIn>
         </div>

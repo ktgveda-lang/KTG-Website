@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/Button";
 import { ArrowRightIcon, CheckCircleIcon, LeafIcon, StarIcon } from "@/components/ui/Icons";
 import { ProductPurchaseBox } from "./ProductPurchaseBox";
 import { ProductReviewsList } from "./ProductReviewsList";
+import { AyurvedicDisclaimer } from "./AyurvedicDisclaimer";
 import FaqSection from "@/components/home/FaqSection";
 
 interface Props {
@@ -174,19 +175,36 @@ export function ProductDetailOne({ product, relatedProduct }: Props) {
               align="center"
             />
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {product.ingredientCards.map((card) => (
-                <div
-                  key={card.title}
-                  className="rounded-2xl border border-[#DCE5D8] bg-[#F8F5E9]/40 p-6 space-y-2"
-                >
-                  <h3 className="font-display text-xl font-semibold text-[#174D32]">
-                    {card.title}
-                  </h3>
-                  {card.text && (
-                    <p className="text-sm text-[#4A5D52] leading-relaxed">{card.text}</p>
-                  )}
-                </div>
-              ))}
+              {product.ingredientCards.map((card) => {
+                const cardImg =
+                  card.icon && (card.icon.startsWith("/") || card.icon.startsWith("http"))
+                    ? card.icon
+                    : null;
+                return (
+                  <div
+                    key={card.title}
+                    className="rounded-2xl border border-[#DCE5D8] bg-[#F8F5E9]/40 p-6 space-y-3"
+                  >
+                    {cardImg && (
+                      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#E9F1E5]">
+                        <Image
+                          src={cardImg}
+                          alt={card.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                          className="object-cover"
+                        />
+                      </div>
+                    )}
+                    <h3 className="font-display text-xl font-semibold text-[#174D32]">
+                      {card.title}
+                    </h3>
+                    {card.text && (
+                      <p className="text-sm text-[#4A5D52] leading-relaxed">{card.text}</p>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </Container>
         </section>
@@ -242,7 +260,10 @@ export function ProductDetailOne({ product, relatedProduct }: Props) {
       {/* E. Frequently Asked Questions */}
       <FaqSection />
 
-      {/* F. Related Product */}
+      {/* F. Ayurvedic Wellness Disclaimer */}
+      <AyurvedicDisclaimer />
+
+      {/* G. Related Product */}
       {relatedProduct && (
         <section className="py-14 sm:py-16 bg-[#E9F1E5]/60 border-t border-[#DCE5D8]">
           <Container>

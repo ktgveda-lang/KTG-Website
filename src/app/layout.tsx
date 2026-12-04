@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { AuthProvider } from "@/context/AuthContext";
+import { CartProvider } from "@/context/CartContext";
 import "./globals.css";
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://ktgveda.com").replace(/\/$/, "");
@@ -19,6 +20,12 @@ const sansFont = Plus_Jakarta_Sans({
   variable: "--font-sans",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#174D32",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -26,17 +33,22 @@ export const metadata: Metadata = {
     template: "%s | KTG Veda",
   },
   description:
-    "KTG Veda crafts pure, classical Ayurvedic formulations and natural herbal wellness remedies for mindful everyday balance.",
+    "Rooted in Nature. Made for Wellness. KTG Veda crafts pure, small-batch Ayurvedic formulations for everyday blood-sugar wellness.",
   keywords: [
     "KTG Veda",
     "Ayurvedic medicine",
     "herbal wellness",
-    "Ayurveda",
+    "blood sugar wellness",
+    "Ayurveda India",
     "natural remedies",
-    "botanical skincare",
   ],
   alternates: {
     canonical: "/",
+  },
+  appleWebApp: {
+    capable: true,
+    title: "KTG Veda",
+    statusBarStyle: "default",
   },
   openGraph: {
     type: "website",
@@ -45,13 +57,13 @@ export const metadata: Metadata = {
     siteName: "KTG Veda",
     title: "KTG Veda | Ayurvedic Medicine & Herbal Wellness",
     description:
-      "Authentic Ayurvedic formulations and thoughtfully sourced herbal wellness remedies.",
+      "Rooted in Nature. Made for Wellness. Authentic Ayurvedic formulations crafted in India.",
     images: [
       {
-        url: "/images/hero-ayurveda.jpg",
+        url: "/images/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "KTG Veda Ayurvedic Apothecary",
+        alt: "KTG Veda – Rooted in Nature. Made for Wellness.",
       },
     ],
   },
@@ -59,8 +71,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "KTG Veda | Ayurvedic Medicine & Herbal Wellness",
     description:
-      "Authentic Ayurvedic formulations and thoughtfully sourced herbal wellness remedies.",
-    images: ["/images/hero-ayurveda.jpg"],
+      "Rooted in Nature. Made for Wellness. Authentic Ayurvedic formulations crafted in India.",
+    images: ["/images/og-image.jpg"],
   },
   robots: {
     index: true,
@@ -75,11 +87,21 @@ export default function RootLayout({
 }>) {
   const orgSchema = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "KTG Veda",
-    url: SITE_URL,
-    description:
-      "Ayurvedic medicine and herbal wellness brand crafting small-batch botanical formulations.",
+    "@graph": [
+      {
+        "@type": "Organization",
+        name: "KTG Veda",
+        url: SITE_URL,
+        logo: `${SITE_URL}/images/ktg-veda-logo.jpg`,
+        description:
+          "Ayurvedic wellness brand crafting two specialized small-batch botanical formulations in India.",
+      },
+      {
+        "@type": "WebSite",
+        name: "KTG Veda",
+        url: SITE_URL,
+      },
+    ],
   };
 
   return (
@@ -90,9 +112,11 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
         />
         <AuthProvider>
-          <MotionProvider>
-            <SiteShell>{children}</SiteShell>
-          </MotionProvider>
+          <CartProvider>
+            <MotionProvider>
+              <SiteShell>{children}</SiteShell>
+            </MotionProvider>
+          </CartProvider>
         </AuthProvider>
       </body>
     </html>

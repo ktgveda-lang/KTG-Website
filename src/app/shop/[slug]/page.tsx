@@ -38,10 +38,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {
       title,
       description,
+      alternates: {
+        canonical: `/shop/${slug}`,
+      },
       openGraph: {
         title,
         description,
-        images: product.images?.length ? [product.images[0]] : undefined,
+        type: "website",
+        images: product.images?.length
+          ? [{ url: product.images[0], alt: product.name }]
+          : [{ url: "/images/og-image.jpg", width: 1200, height: 630, alt: product.name }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        images: product.images?.length ? [product.images[0]] : ["/images/og-image.jpg"],
       },
     };
   } catch {

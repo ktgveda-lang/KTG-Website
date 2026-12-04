@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/Button";
 import { ArrowRightIcon, CheckCircleIcon, LeafIcon, StarIcon } from "@/components/ui/Icons";
 import { ProductPurchaseBox } from "./ProductPurchaseBox";
 import { ProductReviewsList } from "./ProductReviewsList";
+import { AyurvedicDisclaimer } from "./AyurvedicDisclaimer";
 import FaqSection from "@/components/home/FaqSection";
 
 interface Props {
@@ -21,10 +22,7 @@ interface Props {
   relatedProduct?: ProductDetail | null;
 }
 
-/**
- * Deep Botanical Showcase layout for the second product:
- * Forest-green hero, reversed info-left / gallery-right placement, and alternating card grids.
- */
+
 export function ProductDetailTwo({ product, relatedProduct }: Props) {
   const images = product.images?.length ? product.images : ["/images/hero-ayurveda.jpg"];
   const [selectedImage, setSelectedImage] = useState(0);
@@ -127,11 +125,10 @@ export function ProductDetailTwo({ product, relatedProduct }: Props) {
                       key={`${img}-${idx}`}
                       type="button"
                       onClick={() => setSelectedImage(idx)}
-                      className={`relative aspect-square overflow-hidden rounded-xl border-2 transition cursor-pointer ${
-                        selectedImage === idx
+                      className={`relative aspect-square overflow-hidden rounded-xl border-2 transition cursor-pointer ${selectedImage === idx
                           ? "border-[#F8F5E9]"
                           : "border-white/25 opacity-75 hover:opacity-100"
-                      }`}
+                        }`}
                     >
                       <Image
                         src={img}
@@ -186,22 +183,40 @@ export function ProductDetailTwo({ product, relatedProduct }: Props) {
                 align="left"
               />
               <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {product.ingredientCards.map((card) => (
-                  <div
-                    key={card.title}
-                    className="rounded-2xl border border-[#DCE5D8] bg-white p-6 space-y-2 shadow-xs"
-                  >
-                    <div className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E9F1E5] text-[#174D32]">
-                      <LeafIcon className="h-4 w-4" />
+                {product.ingredientCards.map((card) => {
+                  const cardImg =
+                    card.icon && (card.icon.startsWith("/") || card.icon.startsWith("http"))
+                      ? card.icon
+                      : null;
+                  return (
+                    <div
+                      key={card.title}
+                      className="rounded-2xl border border-[#DCE5D8] bg-white p-6 space-y-3 shadow-xs"
+                    >
+                      {cardImg ? (
+                        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#E9F1E5]">
+                          <Image
+                            src={cardImg}
+                            alt={card.title}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 33vw"
+                            className="object-cover"
+                          />
+                        </div>
+                      ) : (
+                        <div className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E9F1E5] text-[#174D32]">
+                          <LeafIcon className="h-4 w-4" />
+                        </div>
+                      )}
+                      <h3 className="font-display text-xl font-semibold text-[#174D32]">
+                        {card.title}
+                      </h3>
+                      {card.text && (
+                        <p className="text-sm text-[#4A5D52] leading-relaxed">{card.text}</p>
+                      )}
                     </div>
-                    <h3 className="font-display text-xl font-semibold text-[#174D32]">
-                      {card.title}
-                    </h3>
-                    {card.text && (
-                      <p className="text-sm text-[#4A5D52] leading-relaxed">{card.text}</p>
-                    )}
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}
@@ -258,7 +273,10 @@ export function ProductDetailTwo({ product, relatedProduct }: Props) {
       {/* E. Frequently Asked Questions */}
       <FaqSection />
 
-      {/* F. Discover the Other KTG Veda Product */}
+      {/* F. Ayurvedic Wellness Disclaimer */}
+      <AyurvedicDisclaimer />
+
+      {/* G. Discover the Other KTG Veda Product */}
       {relatedProduct && (
         <section className="py-14 sm:py-16 bg-white border-t border-[#DCE5D8]">
           <Container>

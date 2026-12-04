@@ -1,13 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
+import { useCart } from "@/context/CartContext";
 import { Container } from "@/components/ui/Container";
 import { IconButton } from "@/components/ui/IconButton";
 import {
-  BrandMark,
   CartIcon,
   CloseIcon,
   MenuIcon,
@@ -26,6 +27,7 @@ export function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const { isAuthenticated } = useAuth();
+  const { itemCount } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -52,13 +54,17 @@ export function Navbar() {
             href="/"
             className="flex items-center gap-2.5 text-[#174D32] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#397A50] rounded-lg"
           >
-            <BrandMark className="h-8 w-8 sm:h-9 sm:w-9 text-[#174D32]" />
+            <Image
+              src="/images/icon-192.png"
+              alt="KTG Veda Logo"
+              width={40}
+              height={40}
+              className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl object-contain border border-[#DCE5D8] bg-[#F4F2E8]"
+              priority
+            />
             <div className="flex flex-col leading-none">
               <span className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[#174D32]">
                 KTG Veda
-              </span>
-              <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#397A50]">
-                Ayurveda
               </span>
             </div>
           </Link>
@@ -102,8 +108,18 @@ export function Navbar() {
               <UserIcon className="h-5 w-5" />
             </IconButton>
 
-            <IconButton label="Shopping cart (coming soon)" title="Shopping Cart">
+            <IconButton
+              label="Shopping cart"
+              title="Shopping Cart"
+              onClick={() => router.push("/cart")}
+              className="relative"
+            >
               <CartIcon className="h-5 w-5" />
+              {itemCount > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#174D32] px-1 text-[10px] font-bold text-white">
+                  {itemCount}
+                </span>
+              )}
             </IconButton>
 
             <IconButton

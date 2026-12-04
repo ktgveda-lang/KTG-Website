@@ -3,6 +3,7 @@
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CheckCircleIcon } from "@/components/ui/Icons";
+import { StaggerGrid, StaggerItem } from "@/components/ui/Motion";
 
 interface CardProps {
   title: string;
@@ -52,11 +53,13 @@ export default function WhyChoose() {
           description="Honest Ayurvedic formulations crafted with care, clarity, and consistency."
           align="center"
         />
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <StaggerGrid className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map((c) => (
-            <TrustCard key={c.title} {...c} />
+            <StaggerItem key={c.title}>
+              <TrustCard {...c} />
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
       </Container>
     </section>
   );

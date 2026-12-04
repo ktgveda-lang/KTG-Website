@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { BrandMark } from "@/components/ui/Icons";
 import { FooterContactInfo } from "./FooterContactInfo";
 import { NewsletterForm } from "./NewsletterForm";
 
@@ -25,8 +25,14 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand & Newsletter */}
           <div className="lg:col-span-5 space-y-5">
-            <Link href="/" className="inline-flex items-center gap-2.5 text-white">
-              <BrandMark className="h-8 w-8 text-[#E9F1E5]" />
+            <Link href="/" className="inline-flex items-center gap-3 text-white">
+              <Image
+                src="/images/icon-192.png"
+                alt="KTG Veda Logo"
+                width={40}
+                height={40}
+                className="h-10 w-10 rounded-xl object-contain bg-[#F4F2E8] p-0.5"
+              />
               <span className="font-display text-2xl font-semibold tracking-tight">
                 KTG Veda
               </span>

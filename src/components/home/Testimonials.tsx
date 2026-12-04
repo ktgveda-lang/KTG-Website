@@ -1,19 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { Api } from "@/lib/api";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StarIcon } from "@/components/ui/Icons";
+import { FadeIn, StaggerGrid, StaggerItem } from "@/components/ui/Motion";
 
 interface ReviewItem {
   _id: string;
   rating: number;
   title?: string;
   comment?: string;
-  createdAt?: string;
+  reviewerName?: string;
+  reviewerRole?: string;
+  reviewerPhoto?: string;
   user?: {
     fullname?: string;
+    image?: string;
   };
   product?: {
     name?: string;
@@ -34,7 +38,7 @@ export default function Testimonials() {
   useEffect(() => {
     let active = true;
 
-    Api<ReviewsResponse>("get", "/reviews/public?limit=9", undefined, { token: null })
+    Api<ReviewsResponse>("get", "/reviews/public?limit=12", undefined, { token: null })
       .then((res) => {
         const list = res?.data?.data || [];
         if (active) setReviews(list);
@@ -50,68 +54,83 @@ export default function Testimonials() {
 
   if (!reviews.length) return null;
 
-  const pageSize = 3;
+  const pageSize = 4;
   const totalPages = Math.ceil(reviews.length / pageSize);
   const visible = reviews.slice(pageIndex * pageSize, pageIndex * pageSize + pageSize);
 
   return (
     <section className="py-16 sm:py-20 bg-white">
       <Container>
-        <SectionHeading
-          eyebrow="Customer Stories"
-          title="Trusted by Our Community"
-          description="Verified experiences shared by customers who have made KTG Veda part of their daily routine."
-          align="center"
-        />
+        <FadeIn className="text-center max-w-2xl mx-auto">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#397A50]">
+            Customer Stories
+          </p>
+          <h2 className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#174D32]">
+            Real Stories, <span className="text-[#397A50]">Real Relief</span>
+          </h2>
+        </FadeIn>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <StaggerGrid key={pageIndex} className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {visible.map((review) => {
             const stars = Math.min(5, Math.max(1, Math.round(review.rating || 5)));
-            const author = review.user?.fullname?.trim() || "Verified Customer";
+            const author =
+              review.reviewerName?.trim() ||
+              review.user?.fullname?.trim() ||
+              "Verified Customer";
+            const role = review.reviewerRole?.trim() || review.product?.name || "Verified Buyer";
+            const photo = review.reviewerPhoto || review.user?.image || "";
 
             return (
-              <article
-                key={review._id}
-                className="flex flex-col justify-between rounded-2xl border border-[#DCE5D8] bg-[#F8F5E9]/50 p-6"
-              >
-                <div>
+              <StaggerItem key={review._id}>
+                <article className="h-full flex flex-col justify-between rounded-2xl border border-[#DCE5D8] bg-[#F8F5E9]/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                  <div>
+                    <div className="flex items-center gap-3.5">
+                      {photo ? (
+                        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#DCE5D8] bg-[#E9F1E5]">
+                          <Image
+                            src={photo}
+                            alt={author}
+                            fill
+                            sizes="48px"
+                            className="object-cover"
+                          />
+                        </div>
+                      ) : (
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E9F1E5] font-display text-lg font-semibold text-[#174D32]">
+                          {author.charAt(0).toUpperCase()}
+                        </div>
+                      )}
+                      <div className="min-w-0">
+                        <h3 className="font-display text-lg font-semibold text-[#174D32] truncate">
+                          {author}
+                        </h3>
+                        <p className="text-xs text-[#4A5D52] truncate">{role}</p>
+                      </div>
+                    </div>
+
+                    {review.comment && (
+                      <p className="mt-4 text-sm text-[#4A5D52] leading-relaxed">
+                        &ldquo;{review.comment}&rdquo;
+                      </p>
+                    )}
+                  </div>
+
                   <div
-                    className="flex items-center gap-1 text-[#C59B27]"
+                    className="mt-5 flex items-center gap-1"
                     aria-label={`${stars} out of 5 stars`}
                   >
                     {Array.from({ length: 5 }).map((_, i) => (
                       <StarIcon
                         key={i}
-                        className={`h-4 w-4 ${i < stars ? "text-[#C59B27]" : "text-[#DCE5D8]"}`}
+                        className={`h-4 w-4 ${i < stars ? "text-[#174D32]" : "text-[#DCE5D8]"}`}
                       />
                     ))}
                   </div>
-
-                  {review.title && (
-                    <h3 className="mt-3 font-display text-lg font-semibold text-[#174D32]">
-                      {review.title}
-                    </h3>
-                  )}
-
-                  {review.comment && (
-                    <p className="mt-2 text-sm text-[#4A5D52] leading-relaxed">
-                      &ldquo;{review.comment}&rdquo;
-                    </p>
-                  )}
-                </div>
-
-                <div className="mt-5 pt-4 border-t border-[#DCE5D8] flex items-center justify-between gap-2 text-xs">
-                  <span className="font-semibold text-[#174D32]">{author}</span>
-                  {review.product?.name && (
-                    <span className="text-[#4A5D52] truncate max-w-[160px]">
-                      {review.product.name}
-                    </span>
-                  )}
-                </div>
-              </article>
+                </article>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGrid>
 
         {totalPages > 1 && (
           <div className="mt-8 flex items-center justify-center gap-3">

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { notFound } from "next/navigation";
 import { Api, ApiError } from "@/lib/api";
 import type { ProductDetail } from "@/lib/products";
+import { getProductPricing, isProductAvailable } from "@/lib/products";
 import { Container } from "@/components/ui/Container";
 import { ProductDetailOne } from "./ProductDetailOne";
 import { ProductDetailTwo } from "./ProductDetailTwo";
@@ -120,9 +121,50 @@ export function ProductDetailClient({ slug }: { slug: string }) {
     );
   }
 
-  return layoutVariant === 2 ? (
-    <ProductDetailTwo product={product} relatedProduct={relatedProduct} />
-  ) : (
-    <ProductDetailOne product={product} relatedProduct={relatedProduct} />
+  const { sellingPrice } = getProductPricing(product);
+  const available = isProductAvailable(product);
+  const rating = product.avgRating ?? product.rating;
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description || "",
+    image: product.images?.length ? product.images : ["/images/og-image.jpg"],
+    sku: product.sku || product._id,
+    brand: {
+      "@type": "Brand",
+      name: product.brand || "KTG Veda",
+    },
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "INR",
+      price: sellingPrice,
+      availability: available
+        ? "https://schema.org/InStock"
+        : "https://schema.org/OutOfStock",
+    },
+    ...(typeof rating === "number" && rating > 0 && product.reviewCount
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: rating,
+            reviewCount: product.reviewCount,
+          },
+        }
+      : {}),
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      />
+      {layoutVariant === 2 ? (
+        <ProductDetailTwo product={product} relatedProduct={relatedProduct} />
+      ) : (
+        <ProductDetailOne product={product} relatedProduct={relatedProduct} />
+      )}
+    </>
   );
 }

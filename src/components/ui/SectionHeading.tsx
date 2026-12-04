@@ -1,3 +1,5 @@
+import { FadeIn } from "@/components/ui/Motion";
+
 interface SectionHeadingProps {
   eyebrow?: string;
   title: string;
@@ -16,7 +18,7 @@ export function SectionHeading({
   const alignment = align === "center" ? "text-center mx-auto" : "text-left";
 
   return (
-    <div className={`max-w-2xl ${alignment} ${className}`}>
+    <FadeIn className={`max-w-2xl ${alignment} ${className}`}>
       {eyebrow && (
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
           {eyebrow}
@@ -28,6 +30,6 @@ export function SectionHeading({
       {description && (
         <p className="mt-3 text-base text-[#4A5D52] leading-relaxed">{description}</p>
       )}
-    </div>
+    </FadeIn>
   );
 }
