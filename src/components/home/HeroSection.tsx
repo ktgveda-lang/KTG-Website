@@ -74,7 +74,8 @@ export function HeroSection() {
                     fill
                     priority
                     fetchPriority="high"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    quality={75}
+                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 90vw, 45vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>

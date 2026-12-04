@@ -5,7 +5,6 @@ import { Api } from "@/lib/api";
 import { Container } from "@/components/ui/Container";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import CenteredToast from "@/components/ui/CenteredToast";
 
 interface Product {
   _id: string;
@@ -31,10 +30,6 @@ export default function FeaturedProducts() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [toast, setToast] = useState<{
-    type: "success" | "error";
-    message: string;
-  } | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -66,10 +61,6 @@ export default function FeaturedProducts() {
         console.error("Failed to fetch featured products:", err);
         if (active) {
           setError("Unable to load featured products right now.");
-          setToast({
-            type: "error",
-            message: "Failed to load featured products. Please try again.",
-          });
         }
       } finally {
         if (active) setLoading(false);
@@ -83,10 +74,7 @@ export default function FeaturedProducts() {
   }, []);
 
   return (
-    <>
-      {toast && <CenteredToast type={toast.type} message={toast.message} />}
-
-      <section id="featured-products" className="bg-white py-16 sm:py-20">
+    <section id="featured-products" className="bg-white py-16 sm:py-20">
         <Container>
           <SectionHeading
             eyebrow="Our Wellness Products"
@@ -144,6 +132,5 @@ export default function FeaturedProducts() {
           )}
         </Container>
       </section>
-    </>
   );
 }
