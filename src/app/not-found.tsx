@@ -24,7 +24,7 @@ export default function NotFound() {
               Back to Home
               <ArrowRightIcon className="h-4 w-4" />
             </Button>
-            <Button href="/products" variant="outline" size="md">
+            <Button href="/shop" variant="outline" size="md">
               Explore Products
             </Button>
           </div>

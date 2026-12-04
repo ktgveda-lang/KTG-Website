@@ -14,8 +14,11 @@ export interface CmsPageData {
 }
 
 export async function getCmsPageBySlug(slug: string): Promise<CmsPageData | null> {
-  const res = await Api("get", `/cms/public/${encodeURIComponent(slug)}`, undefined, {
-    token: null,
-  });
-  return unwrap<CmsPageData>(res).data?.data || null;
+  const res = await Api<{ data?: { data?: CmsPageData } }>(
+    "get",
+    `/cms/public/${encodeURIComponent(slug)}`,
+    undefined,
+    { token: null },
+  );
+  return unwrap<{ data?: CmsPageData }>(res).data?.data || res?.data?.data || null;
 }

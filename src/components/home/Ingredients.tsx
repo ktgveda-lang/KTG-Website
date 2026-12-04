@@ -1,44 +1,79 @@
-"use client"
+"use client";
 
-import { useEffect, useState } from "react"
-import { Api } from "@/lib/api"
-import { SectionHeading } from "@/components/ui/SectionHeading"
-import Image from "next/image"
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import { Api } from "@/lib/api";
+import { Container } from "@/components/ui/Container";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
 interface IngredientCard {
-  title: string
-  text: string
-  icon?: string
+  title: string;
+  text: string;
+  icon?: string;
 }
 
-interface Product {
-  _id: string
-  ingredientCards: IngredientCard[]
+interface ProductWithIngredients {
+  _id: string;
+  ingredientCards?: IngredientCard[];
+}
+
+interface ProductsResponse {
+  data?: {
+    data?: ProductWithIngredients[];
+  };
 }
 
 export default function Ingredients() {
-  const [ingredients, setIngredients] = useState<IngredientCard[]>([])
+  const [ingredients, setIngredients] = useState<IngredientCard[]>([]);
 
   useEffect(() => {
-    // Re‑use the featured products endpoint – it includes ingredientCards
-    Api("get", "/products/featured")
-      .then((data) => {
-        const all = data?.data?.data?.flatMap((p) => p.ingredientCards || [])
-        // Deduplicate by title
-        const uniq: Record<string, IngredientCard> = {}
-        all.forEach((c) => {
-          if (c.title && !uniq[c.title]) uniq[c.title] = c
-        })
-        setIngredients(Object.values(uniq))
-      })
-      .catch((e) => console.error("Failed to load ingredients", e))
-  }, [])
+    let active = true;
 
-  if (!ingredients.length) return null
+    const loadIngredients = async () => {
+      try {
+        const featuredRes = await Api<ProductsResponse>("get", "/products/featured", undefined, {
+          token: null,
+        });
+        let products = featuredRes?.data?.data || [];
+
+        if (!products.length) {
+          const publicRes = await Api<ProductsResponse>(
+            "get",
+            "/products/public?limit=2",
+            undefined,
+            { token: null },
+          );
+          products = publicRes?.data?.data || [];
+        }
+
+        const all = products.flatMap((p) => p.ingredientCards || []);
+        const uniq: Record<string, IngredientCard> = {};
+        all.forEach((c) => {
+          const key = c.title?.trim();
+          if (key && !uniq[key]) {
+            uniq[key] = c;
+          }
+        });
+
+        if (active) {
+          setIngredients(Object.values(uniq));
+        }
+      } catch (e) {
+        console.error("Failed to load ingredients", e);
+      }
+    };
+
+    loadIngredients();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (!ingredients.length) return null;
 
   return (
-    <section className="py-20 bg-[#F8F5E9]">
-      <div className="container mx-auto px-4">
+    <section className="py-16 sm:py-20 bg-[#F8F5E9]">
+      <Container>
         <SectionHeading
           eyebrow="Natural Ingredients"
           title="Botanical Goodness"
@@ -46,23 +81,35 @@ export default function Ingredients() {
           align="center"
         />
         <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {ingredients.map((c) => (
-            <div key={c.title} className="p-5 rounded-xl border border-[#DCE5D8] bg-white">
-              {/* Use a generic placeholder image – could be replaced with specific icons */}
-              <div className="relative aspect-square w-full mb-4 rounded-md overflow-hidden bg-[#E9F1E5]">
-                <Image
-                  src="/images/hero-ayurveda.jpg"
-                  alt={c.title}
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <h3 className="font-display text-xl font-semibold text-[#174D32] mb-2">{c.title}</h3>
-              <p className="text-sm text-[#4A5D52]">{c.text}</p>
-            </div>
-          ))}
+          {ingredients.map((c) => {
+            const imgSrc =
+              c.icon && (c.icon.startsWith("/") || c.icon.startsWith("http"))
+                ? c.icon
+                : "/images/hero-ayurveda.jpg";
+
+            return (
+              <article
+                key={c.title}
+                className="p-5 rounded-2xl border border-[#DCE5D8] bg-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-sm"
+              >
+                <div className="relative aspect-[4/3] w-full mb-4 rounded-xl overflow-hidden bg-[#E9F1E5]">
+                  <Image
+                    src={imgSrc}
+                    alt={c.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover"
+                  />
+                </div>
+                <h3 className="font-display text-xl font-semibold text-[#174D32] mb-2">
+                  {c.title}
+                </h3>
+                <p className="text-sm text-[#4A5D52] leading-relaxed">{c.text}</p>
+              </article>
+            );
+          })}
         </div>
-      </div>
+      </Container>
     </section>
-  )
+  );
 }

@@ -42,7 +42,7 @@ export function HeroSection() {
 
             <RevealText delay={0.2}>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-                <Button href="/products" variant="primary" size="lg">
+                <Button href="/shop" variant="primary" size="lg">
                   Explore Products
                   <ArrowRightIcon className="h-4 w-4" />
                 </Button>

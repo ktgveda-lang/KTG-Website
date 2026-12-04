@@ -1,5 +1,6 @@
 "use client";
 
+import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CheckCircleIcon } from "@/components/ui/Icons";
 
@@ -10,11 +11,13 @@ interface CardProps {
 
 function TrustCard({ title, description }: CardProps) {
   return (
-    <div className="flex items-start gap-3 p-4 rounded-lg border border-[#DCE5D8] bg-white">
-      <CheckCircleIcon className="h-6 w-6 text-[#397A50] flex-shrink-0 mt-1" />
+    <div className="flex flex-col gap-3 rounded-2xl border border-[#DCE5D8] bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-sm">
+      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E9F1E5] text-[#174D32]">
+        <CheckCircleIcon className="h-5 w-5" />
+      </span>
       <div>
-        <h3 className="text-base font-medium text-[#174D32]">{title}</h3>
-        <p className="mt-1 text-sm text-[#4A5D52]">{description}</p>
+        <h3 className="font-display text-lg font-semibold text-[#174D32]">{title}</h3>
+        <p className="mt-1.5 text-sm text-[#4A5D52] leading-relaxed">{description}</p>
       </div>
     </div>
   );
@@ -24,36 +27,37 @@ export default function WhyChoose() {
   const cards: CardProps[] = [
     {
       title: "Inspired by Traditional Ayurveda",
-      description: "Rooted in time‑tested botanical wisdom for modern wellness.",
+      description: "Rooted in time-tested botanical wisdom adapted for modern everyday wellness.",
     },
     {
-      title: "Quality‑Focused Products",
-      description: "Sourced from premium herbs, manufactured under strict GMP standards.",
+      title: "Quality-Focused Products",
+      description: "Crafted with carefully selected herbs and consistent small-batch quality checks.",
     },
     {
       title: "Everyday Wellness Approach",
-      description: "Simple daily blends that integrate seamlessly into daily routines.",
+      description: "Simple daily formulations designed to integrate seamlessly into your routine.",
     },
     {
-      title: "Customer‑Centric Experience",
-      description: "Responsive support and transparent sourcing you can trust.",
+      title: "Customer-Centric Experience",
+      description: "Transparent sourcing, reliable delivery, and attentive customer support.",
     },
   ];
 
   return (
-    <section className="py-16 bg-[#F8F5E9]">
-      <div className="container mx-auto px-4">
+    <section className="py-16 sm:py-20 bg-[#F8F5E9]">
+      <Container>
         <SectionHeading
           eyebrow="Why Choose KTG Veda"
-          title="Our Promise"
+          title="Our Promise of Pure Wellness"
+          description="Honest Ayurvedic formulations crafted with care, clarity, and consistency."
           align="center"
         />
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map((c) => (
             <TrustCard key={c.title} {...c} />
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
