@@ -3,19 +3,14 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ArrowRightIcon, LeafIcon } from "@/components/ui/Icons";
 import { FadeIn, FloatGentle, ImageReveal, RevealText } from "@/components/ui/Motion";
+import { CornerBotanical, MandalaWatermark } from "@/components/ui/BotanicalDecor";
 
 export function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-[#F8F5E9] py-12 sm:py-16 lg:py-24">
-      {/* Subtle botanical decorative motif */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#E9F1E5]/80 blur-2xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#E9F1E5]/70 blur-2xl"
-      />
+      {/* Subtle botanical & mandala decorative motifs */}
+      <MandalaWatermark className="absolute -right-24 -top-24 h-[420px] w-[420px] text-[#397A50]/10" />
+      <CornerBotanical className="absolute -bottom-6 -left-6 h-44 w-44 text-[#397A50]/15" />
 
       <Container className="relative">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">

@@ -6,6 +6,7 @@ import { Api } from "@/lib/api";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StaggerGrid, StaggerItem } from "@/components/ui/Motion";
+import { AyurvedicDivider, CornerBotanical } from "@/components/ui/BotanicalDecor";
 
 interface IngredientCard {
   title: string;
@@ -73,14 +74,16 @@ export default function Ingredients() {
   if (!ingredients.length) return null;
 
   return (
-    <section className="py-16 sm:py-20 bg-[#F8F5E9]">
-      <Container>
+    <section className="relative overflow-hidden py-16 sm:py-20 bg-[#F8F5E9]">
+      <CornerBotanical className="absolute -left-6 top-6 h-40 w-40 text-[#397A50]/12" />
+      <Container className="relative">
         <SectionHeading
           eyebrow="Natural Ingredients"
           title="Botanical Goodness"
           description="Our blends are built from verified Ayurvedic herbs and seeds."
           align="center"
         />
+        <AyurvedicDivider className="mt-4" />
         <StaggerGrid className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {ingredients.map((c) => {
             const imgSrc =

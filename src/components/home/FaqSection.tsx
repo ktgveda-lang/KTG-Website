@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getCmsPageBySlug } from "@/services/cms";
+import { AyurvedicDivider, CornerBotanical } from "@/components/ui/BotanicalDecor";
 
 interface FaqItem {
   question: string;
@@ -95,18 +96,20 @@ export default function FaqSection() {
   };
 
   return (
-    <section className="py-16 sm:py-20 bg-[#F8F5E9]">
+    <section className="relative overflow-hidden py-16 sm:py-20 bg-[#F8F5E9]">
+      <CornerBotanical className="absolute -left-6 bottom-6 h-40 w-40 text-[#397A50]/12" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <Container>
+      <Container className="relative">
         <SectionHeading
           eyebrow="Support & Information"
           title="Frequently Asked Questions"
           description="Answers to common questions about ordering, delivery, payments, and customer support."
           align="center"
         />
+        <AyurvedicDivider className="mt-4" />
 
         <div className="mt-10 max-w-3xl mx-auto space-y-3">
           {faqs.map((item, idx) => {

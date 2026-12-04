@@ -8,6 +8,12 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { ArrowRightIcon, CheckCircleIcon, LeafIcon } from "@/components/ui/Icons";
+import { FadeIn, ImageReveal, StaggerGrid, StaggerItem } from "@/components/ui/Motion";
+import {
+  AyurvedicDivider,
+  CornerBotanical,
+  MandalaWatermark,
+} from "@/components/ui/BotanicalDecor";
 
 const PILLARS = [
   {
@@ -79,8 +85,10 @@ export function AboutPageView() {
     <div>
       {/* 1. Hero */}
       <section className="relative overflow-hidden bg-[#F8F5E9] py-14 sm:py-20 border-b border-[#DCE5D8]">
-        <Container className="grid gap-10 lg:grid-cols-12 items-center">
-          <div className="lg:col-span-6 space-y-5">
+        <MandalaWatermark className="absolute -right-28 -top-28 h-[400px] w-[400px] text-[#397A50]/10" />
+        <CornerBotanical className="absolute -left-6 bottom-0 h-40 w-40 text-[#B89242]/15" />
+        <Container className="relative grid gap-10 lg:grid-cols-12 items-center">
+          <FadeIn className="lg:col-span-6 space-y-5">
             <nav aria-label="Breadcrumb" className="text-xs font-medium text-[#4A5D52]">
               <ol className="flex items-center gap-2">
                 <li>
@@ -105,19 +113,21 @@ export function AboutPageView() {
             <p className="text-base sm:text-lg text-[#4A5D52] leading-relaxed">
               KTG Veda brings classical Ayurvedic wisdom and carefully selected botanical ingredients into simple, dependable daily wellness rituals.
             </p>
-          </div>
+          </FadeIn>
 
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-[#DCE5D8] bg-[#E9F1E5] shadow-md">
-              <Image
-                src="/images/hero-ayurveda.jpg"
-                alt="KTG Veda Ayurvedic herbs and botanical preparation"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
+            <ImageReveal>
+              <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-[#DCE5D8] ring-1 ring-[#B89242]/30 bg-[#E9F1E5] shadow-md">
+                <Image
+                  src="/images/hero-ayurveda.jpg"
+                  alt="KTG Veda Ayurvedic herbs and botanical preparation"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+            </ImageReveal>
           </div>
         </Container>
       </section>
@@ -163,33 +173,34 @@ export function AboutPageView() {
       </section>
 
       {/* 3. How We Craft Every Blend */}
-      <section className="py-16 sm:py-20 bg-[#F8F5E9] border-y border-[#DCE5D8]">
-        <Container>
+      <section className="relative overflow-hidden py-16 sm:py-20 bg-[#F8F5E9] border-y border-[#DCE5D8]">
+        <MandalaWatermark className="absolute -left-28 top-1/2 -translate-y-1/2 h-[360px] w-[360px] text-[#B89242]/12" />
+        <Container className="relative">
           <SectionHeading
             eyebrow="Our Process"
             title="How We Craft Every Blend"
             description="From selecting traditional botanicals to delivering to your doorstep, every step prioritizes consistency."
             align="center"
           />
+          <AyurvedicDivider className="mt-4" />
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <StaggerGrid className="mt-10 grid gap-6 md:grid-cols-3">
             {CRAFT_STEPS.map((item) => (
-              <div
-                key={item.step}
-                className="rounded-2xl border border-[#DCE5D8] bg-white p-7 space-y-3 shadow-xs"
-              >
-                <span className="inline-block font-display text-3xl font-semibold text-[#397A50]">
-                  {item.step}
-                </span>
-                <h3 className="font-display text-xl font-semibold text-[#174D32]">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-[#4A5D52] leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
+              <StaggerItem key={item.step}>
+                <div className="h-full rounded-2xl border border-[#DCE5D8] bg-white p-7 space-y-3 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                  <span className="inline-block font-display text-3xl font-semibold text-[#397A50]">
+                    {item.step}
+                  </span>
+                  <h3 className="font-display text-xl font-semibold text-[#174D32]">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-[#4A5D52] leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </Container>
       </section>
 

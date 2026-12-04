@@ -1,6 +1,6 @@
 import axios, { isAxiosError, type AxiosRequestConfig } from "axios";
 
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000").replace(/\/$/, "");
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "https://ktg-backend.onrender.com").replace(/\/$/, "");
 export const TOKEN_KEY = "ktg_veda_token";
 export const AUTH_EVENT = "ktg_veda_auth_changed";
 

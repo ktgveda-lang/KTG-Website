@@ -6,6 +6,7 @@ import { Api } from "@/lib/api";
 import { Container } from "@/components/ui/Container";
 import { StarIcon } from "@/components/ui/Icons";
 import { FadeIn, StaggerGrid, StaggerItem } from "@/components/ui/Motion";
+import { AyurvedicDivider, CornerBotanical } from "@/components/ui/BotanicalDecor";
 
 interface ReviewItem {
   _id: string;
@@ -59,8 +60,10 @@ export default function Testimonials() {
   const visible = reviews.slice(pageIndex * pageSize, pageIndex * pageSize + pageSize);
 
   return (
-    <section className="py-16 sm:py-20 bg-white">
-      <Container>
+    <section className="relative overflow-hidden py-16 sm:py-20 bg-white">
+      <CornerBotanical className="absolute -left-8 top-8 h-40 w-40 text-[#B89242]/15" />
+      <CornerBotanical className="absolute -right-8 bottom-8 h-40 w-40 rotate-180 text-[#397A50]/15" />
+      <Container className="relative">
         <FadeIn className="text-center max-w-2xl mx-auto">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#397A50]">
             Customer Stories
@@ -68,6 +71,7 @@ export default function Testimonials() {
           <h2 className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#174D32]">
             Real Stories, <span className="text-[#397A50]">Real Relief</span>
           </h2>
+          <AyurvedicDivider className="mt-4" />
         </FadeIn>
 
         <StaggerGrid key={pageIndex} className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
