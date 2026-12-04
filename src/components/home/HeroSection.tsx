@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ArrowRightIcon, LeafIcon } from "@/components/ui/Icons";
-import { FadeIn, FloatGentle, ImageReveal, RevealText } from "@/components/ui/Motion";
+import { FloatGentle, ImageReveal, RevealText } from "@/components/ui/Motion";
 import { CornerBotanical, MandalaWatermark } from "@/components/ui/BotanicalDecor";
 
 export function HeroSection() {
@@ -64,9 +64,9 @@ export function HeroSection() {
           </div>
 
           {/* Right Visual Column */}
-          <FadeIn delay={0.15} className="lg:col-span-6">
+          <div className="lg:col-span-6">
             <div className="relative mx-auto max-w-xl lg:max-w-none">
-              <ImageReveal delay={0.12}>
+              <ImageReveal immediate delay={0.05}>
                 <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-[#DCE5D8] bg-[#E9F1E5] shadow-lg">
                   <Image
                     src="/images/hero-ayurveda.jpg"
@@ -96,7 +96,7 @@ export function HeroSection() {
                 </div>
               </FloatGentle>
             </div>
-          </FadeIn>
+          </div>
         </div>
       </Container>
     </section>

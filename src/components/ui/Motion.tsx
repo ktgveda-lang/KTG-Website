@@ -27,9 +27,9 @@ export function FadeIn({ children, delay = 0, y = 22, className = "" }: FadeInPr
 export function RevealText({ children, delay = 0, className = "" }: FadeInProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18, filter: "blur(4px)" }}
-      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 1, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -37,7 +37,25 @@ export function RevealText({ children, delay = 0, className = "" }: FadeInProps)
   );
 }
 
-export function ImageReveal({ children, delay = 0.08, className = "" }: FadeInProps) {
+export function ImageReveal({
+  children,
+  delay = 0.08,
+  immediate = false,
+  className = "",
+}: FadeInProps & { immediate?: boolean }) {
+  if (immediate) {
+    return (
+      <motion.div
+        initial={{ opacity: 1, scale: 1.03 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    );
+  }
+
   return (
     <motion.div
       initial={{ opacity: 0, scale: 1.06 }}
