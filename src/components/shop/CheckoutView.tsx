@@ -633,26 +633,37 @@ export function CheckoutView() {
                 </h2>
 
                 <div className="space-y-3 max-h-64 overflow-y-auto pr-1">
-                  {items.map((item) => (
-                    <div key={item.productId} className="flex items-center gap-3 text-sm">
-                      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-[#DCE5D8] bg-white">
-                        <Image
-                          src={item.image}
-                          alt={item.name}
-                          fill
-                          sizes="56px"
-                          className="object-contain p-1"
-                        />
+                  {items.map((item) => {
+                    const detailHref = `/shop/${item.slug || item.productId}`;
+                    return (
+                      <div key={item.productId} className="flex items-center gap-3 text-sm">
+                        <Link
+                          href={detailHref}
+                          className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-[#DCE5D8] bg-white hover:border-[#397A50] transition-colors"
+                        >
+                          <Image
+                            src={item.image}
+                            alt={item.name}
+                            fill
+                            sizes="56px"
+                            className="object-contain p-1"
+                          />
+                        </Link>
+                        <div className="flex-1 min-w-0">
+                          <Link
+                            href={detailHref}
+                            className="block font-medium text-[#174D32] truncate hover:underline"
+                          >
+                            {item.name}
+                          </Link>
+                          <p className="text-xs text-[#4A5D52]">Qty: {item.quantity}</p>
+                        </div>
+                        <p className="font-semibold text-[#15241C]">
+                          ₹{(item.price * item.quantity).toLocaleString("en-IN")}
+                        </p>
                       </div>
-                      <div className="flex-1 min-w-0">
-                        <p className="font-medium text-[#174D32] truncate">{item.name}</p>
-                        <p className="text-xs text-[#4A5D52]">Qty: {item.quantity}</p>
-                      </div>
-                      <p className="font-semibold text-[#15241C]">
-                        ₹{(item.price * item.quantity).toLocaleString("en-IN")}
-                      </p>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
 
                 {/* Coupon */}

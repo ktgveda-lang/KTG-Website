@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ArrowRightIcon } from "@/components/ui/Icons";
@@ -39,70 +38,69 @@ export function HeroSection() {
                 vitality, and natural restoration.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-5">
-                <Button href="/shop" variant="primary" size="lg">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
+                <Button href="/shop" variant="primary" size="lg" className="w-full sm:w-auto">
                   Explore Both Formulations
                   <ArrowRightIcon className="h-4 w-4" />
                 </Button>
-                <Link
-                  href="/about"
-                  className="inline-flex items-center justify-center sm:justify-start gap-2 text-sm font-semibold text-[#174D32] underline decoration-[#397A50]/50 underline-offset-8 hover:decoration-[#174D32] transition-colors min-h-11 px-2"
-                >
+                <Button href="/about" variant="outline" size="lg" className="w-full sm:w-auto">
                   Know Our Story
-                  <ArrowRightIcon className="h-3.5 w-3.5" />
-                </Link>
+                  <ArrowRightIcon className="h-4 w-4" />
+                </Button>
               </div>
 
               {/* Minimal typographic provenance strip (no boxed cards) */}
-              <div className="pt-6 border-t border-[#DCE5D8] flex flex-wrap items-baseline gap-x-8 gap-y-3 text-xs uppercase tracking-[0.16em] text-[#4A5D52]">
-                <span>
-                  <strong className="font-display text-base font-semibold text-[#174D32] normal-case tracking-normal mr-1.5">
+              <div className="pt-6 border-t border-[#DCE5D8] grid grid-cols-3 gap-3 sm:flex sm:flex-wrap sm:items-baseline sm:gap-x-8 sm:gap-y-3 text-[11px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#4A5D52]">
+                <div className="flex flex-col sm:block">
+                  <strong className="font-display text-base font-semibold text-[#174D32] normal-case tracking-normal sm:mr-1.5">
                     100%
                   </strong>
-                  Botanical Origin
-                </span>
-                <span>
-                  <strong className="font-display text-base font-semibold text-[#174D32] normal-case tracking-normal mr-1.5">
+                  <span>Botanical Origin</span>
+                </div>
+                <div className="flex flex-col sm:block">
+                  <strong className="font-display text-base font-semibold text-[#174D32] normal-case tracking-normal sm:mr-1.5">
                     Small Batch
                   </strong>
-                  Carefully Crafted
-                </span>
-                <span>
-                  <strong className="font-display text-base font-semibold text-[#174D32] normal-case tracking-normal mr-1.5">
+                  <span>Carefully Crafted</span>
+                </div>
+                <div className="flex flex-col sm:block">
+                  <strong className="font-display text-base font-semibold text-[#174D32] normal-case tracking-normal sm:mr-1.5">
                     Classical
                   </strong>
-                  Vedic Heritage
-                </span>
+                  <span>Vedic Heritage</span>
+                </div>
               </div>
             </RevealText>
           </div>
 
           {/* Right Staggered Portrait Stage */}
-          <div className="lg:col-span-5 lg:pt-2">
-            <div className="relative mx-auto max-w-sm sm:max-w-md lg:max-w-none">
-              {/* Architectural offset backing frame */}
-              <div
-                aria-hidden="true"
-                className="hidden sm:block absolute -inset-3 translate-x-3 translate-y-3 rounded-[2rem] border border-[#DCE5D8] bg-[#E9F1E5]/55"
-              />
+          <div className="lg:col-span-5 flex flex-col lg:items-end">
+            <div className="w-full mx-auto max-w-sm lg:mx-0 lg:max-w-[360px] xl:max-w-[390px]">
+              <div className="relative">
+                {/* Architectural offset backing frame */}
+                <div
+                  aria-hidden="true"
+                  className="hidden sm:block absolute inset-0 translate-x-3 translate-y-3 rounded-[1.75rem] border border-[#DCE5D8] bg-[#E9F1E5]/60"
+                />
 
-              <ImageReveal immediate delay={0.05}>
-                <div className="group relative aspect-[3/4] w-full overflow-hidden rounded-[1.75rem] border border-[#DCE5D8] bg-[#F8F5E9] shadow-md">
-                  <Image
-                    src="/images/hero-ayurveda-portrait.jpg"
-                    alt="KTG Veda Ayurvedic amber apothecary bottles surrounded by fresh tulsi leaves, methi seeds, and botanical mortar"
-                    fill
-                    priority
-                    fetchPriority="high"
-                    quality={80}
-                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 70vw, 38vw"
-                    className="object-contain transition-transform duration-700 group-hover:scale-[1.02]"
-                  />
-                </div>
-              </ImageReveal>
+                <ImageReveal immediate delay={0.05}>
+                  <div className="group relative aspect-[3/4] w-full overflow-hidden rounded-[1.75rem] border border-[#DCE5D8] bg-[#F8F5E9] shadow-md">
+                    <Image
+                      src="/images/hero-ayurveda-portrait.jpg"
+                      alt="KTG Veda Ayurvedic amber apothecary bottles surrounded by fresh tulsi leaves, methi seeds, and botanical mortar"
+                      fill
+                      priority
+                      fetchPriority="high"
+                      quality={80}
+                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 384px, 390px"
+                      className="object-contain transition-transform duration-700 group-hover:scale-[1.02]"
+                    />
+                  </div>
+                </ImageReveal>
+              </div>
 
-              {/* Grounded editorial figure caption */}
-              <div className="relative mt-4 flex items-center justify-between gap-4 px-1 text-sm text-[#4A5D52]">
+              {/* Grounded editorial figure caption with clean spacing */}
+              <div className="mt-6 pt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-sm text-[#4A5D52]">
                 <span className="font-semibold uppercase tracking-[0.12em] text-[#174D32]">
                   Holistic Purity
                 </span>

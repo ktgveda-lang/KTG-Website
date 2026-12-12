@@ -50,36 +50,39 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="lg:col-span-2">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E9F1E5]">
-              Explore
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-white/80">
-              {QUICK_LINKS.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="hover:text-white transition-colors">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Quick Links & Policies side-by-side (2 cols) on mobile */}
+          <div className="grid grid-cols-2 gap-8 md:contents">
+            {/* Quick Links */}
+            <div className="lg:col-span-2">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E9F1E5]">
+                Explore
+              </h2>
+              <ul className="mt-4 space-y-2.5 text-sm text-white/80">
+                {QUICK_LINKS.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className="hover:text-white transition-colors">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          {/* Policies */}
-          <div className="lg:col-span-2">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E9F1E5]">
-              Policies
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-white/80">
-              {POLICY_LINKS.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="hover:text-white transition-colors">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {/* Policies */}
+            <div className="lg:col-span-2">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E9F1E5]">
+                Policies
+              </h2>
+              <ul className="mt-4 space-y-2.5 text-sm text-white/80">
+                {POLICY_LINKS.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className="hover:text-white transition-colors">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* Contact & Social (fetched from Admin Settings) */}

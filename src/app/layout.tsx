@@ -93,6 +93,7 @@ export default function RootLayout({
         name: "KTG Veda",
         url: SITE_URL,
         logo: `${SITE_URL}/images/ktg-veda-logo.jpg`,
+        sameAs: ["https://www.instagram.com/ktgveda/"],
         description:
           "Ayurvedic wellness brand crafting two specialized small-batch botanical formulations in India.",
       },

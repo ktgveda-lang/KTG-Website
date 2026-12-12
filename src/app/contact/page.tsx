@@ -32,7 +32,11 @@ export default function ContactPage() {
     : "";
 
   const socials = [
-    { name: "Instagram", href: info.socialLinks?.instagram, Icon: InstagramIcon },
+    {
+      name: "Instagram",
+      href: info.socialLinks?.instagram || "https://www.instagram.com/ktgveda/",
+      Icon: InstagramIcon,
+    },
     { name: "Facebook", href: info.socialLinks?.facebook, Icon: FacebookIcon },
     { name: "YouTube", href: info.socialLinks?.youtube, Icon: YouTubeIcon },
   ].filter((s) => Boolean(s.href));
@@ -49,7 +53,7 @@ export default function ContactPage() {
             </span>
           </div>
 
-          <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#174D32] leading-[1.06]">
                 Real people read every message.
@@ -57,8 +61,8 @@ export default function ContactPage() {
             </div>
             <div className="lg:col-span-5 space-y-4">
               <p className="text-sm sm:text-base text-[#4A5D52] leading-relaxed">
-                Questions about our two formulations, your daily routine, or an existing order are
-                always welcome. Support at KTG Veda is personal—never outsourced to bots.
+                Questions about our formulations or your order are always welcome—answered
+                personally by our team.
               </p>
 
               {/* Mobile-first Direct Actions */}

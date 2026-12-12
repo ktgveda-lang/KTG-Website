@@ -25,10 +25,10 @@ export default function About() {
           </blockquote>
         </FadeIn>
 
-        {/* Asymmetric Offset Lower Split */}
-        <div className="mt-12 sm:mt-16 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 items-end">
-          {/* Left Narrative & Open Typographic Index */}
-          <FadeIn className="lg:col-span-5 lg:col-start-2 space-y-7">
+        {/* Lower Split */}
+        <div className="mt-12 sm:mt-16 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 items-start">
+          {/* Left Narrative & Open Typographic Index (flush with max-w-7xl) */}
+          <FadeIn className="lg:col-span-6 space-y-7">
             <p className="text-base text-[#4A5D52] leading-relaxed">
               At KTG Veda, we honor traditional Ayurvedic wisdom to craft pure botanical blends
               for modern daily routines—focused on integrity, transparency, and calm consistency.
@@ -50,30 +50,28 @@ export default function About() {
             </div>
           </FadeIn>
 
-          {/* Right Wide Architectural Frame with Overlapping Editorial Note */}
-          <div className="lg:col-span-6 lg:col-start-7">
-            <div className="relative">
-              <ImageReveal>
-                <div className="group relative aspect-[16/9] w-full overflow-hidden rounded-[2rem] border border-[#DCE5D8] bg-[#F8F5E9]">
-                  <Image
-                    src="/images/hero-ayurveda.jpg"
-                    alt="Classical Ayurvedic herbs and botanical formulations by KTG Veda"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 48vw"
-                    className="object-contain transition-transform duration-700 group-hover:scale-[1.02]"
-                  />
-                </div>
-              </ImageReveal>
-
-              <div className="mt-4 sm:mt-0 sm:ml-auto sm:-mt-10 sm:mr-6 relative z-10 max-w-xs border border-[#DCE5D8] bg-white px-5 py-4 rounded-2xl shadow-xs">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#397A50]">
-                  Ancient Wisdom
-                </p>
-                <p className="mt-1 font-display text-base font-semibold text-[#174D32]">
-                  Mindful Balance for Modern Daily Routines
-                </p>
-              </div>
+          {/* Right Editorial Note Above Architectural Frame */}
+          <div className="lg:col-span-6 space-y-5">
+            <div className="border border-[#DCE5D8] bg-white px-6 py-4 rounded-2xl shadow-xs">
+              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#397A50]">
+                Ancient Wisdom
+              </p>
+              <p className="mt-1 font-display text-lg font-semibold text-[#174D32]">
+                Mindful Balance for Modern Daily Routines
+              </p>
             </div>
+
+            <ImageReveal>
+              <div className="group relative aspect-[16/9] w-full overflow-hidden rounded-[2rem] border border-[#DCE5D8] bg-[#F8F5E9]">
+                <Image
+                  src="/images/hero-ayurveda.jpg"
+                  alt="Classical Ayurvedic herbs and botanical formulations by KTG Veda"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 48vw"
+                  className="object-contain transition-transform duration-700 group-hover:scale-[1.02]"
+                />
+              </div>
+            </ImageReveal>
           </div>
         </div>
       </Container>

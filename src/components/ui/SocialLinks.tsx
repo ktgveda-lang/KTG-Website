@@ -6,7 +6,7 @@ interface SocialLinksProps {
 }
 
 const SOCIAL_ITEMS = [
-  { name: "Instagram", href: "https://instagram.com", Icon: InstagramIcon },
+  { name: "Instagram", href: "https://www.instagram.com/ktgveda/", Icon: InstagramIcon },
   { name: "Facebook", href: "https://facebook.com", Icon: FacebookIcon },
   { name: "YouTube", href: "https://youtube.com", Icon: YouTubeIcon },
 ];

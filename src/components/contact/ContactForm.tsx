@@ -100,7 +100,7 @@ export function ContactForm() {
   }
 
   const inputClass = (hasError?: boolean) =>
-    `mt-1.5 w-full border-b bg-transparent px-1 py-3 text-base text-[#15241C] placeholder:text-[#4A5D52]/55 outline-none transition focus:border-[#174D32] min-h-12 ${
+    `mt-1.5 w-full border-b bg-transparent px-1 py-3 text-base text-[#15241C] placeholder:text-xs sm:placeholder:text-sm placeholder:text-[#4A5D52]/55 outline-none transition focus:border-[#174D32] min-h-12 ${
       hasError ? "border-red-500" : "border-[#DCE5D8]"
     }`;
 
@@ -255,7 +255,7 @@ export function ContactForm() {
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Share what you would like help with..."
               aria-invalid={Boolean(fieldErrors.message)}
-              className={`mt-1.5 w-full border-b bg-transparent px-1 py-3 text-base text-[#15241C] placeholder:text-[#4A5D52]/55 outline-none transition focus:border-[#174D32] ${
+              className={`mt-1.5 w-full border-b bg-transparent px-1 py-3 text-base text-[#15241C] placeholder:text-xs sm:placeholder:text-sm placeholder:text-[#4A5D52]/55 outline-none transition focus:border-[#174D32] ${
                 fieldErrors.message ? "border-red-500" : "border-[#DCE5D8]"
               }`}
             />

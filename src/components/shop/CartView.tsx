@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import { Container } from "@/components/ui/Container";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Button } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import CenteredToast from "@/components/ui/CenteredToast";
@@ -29,37 +30,31 @@ export function CartView() {
 
       <section className="bg-[#F8F5E9] py-12 sm:py-16 border-b border-[#DCE5D8]">
         <Container>
-          <nav aria-label="Breadcrumb" className="mb-3 text-xs font-medium text-[#4A5D52]">
-            <ol className="flex items-center gap-2">
-              <li>
-                <Link href="/" className="hover:text-[#174D32]">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li className="text-[#174D32] font-semibold">Cart</li>
-            </ol>
-          </nav>
+          <Breadcrumb
+            items={[{ label: "Home", href: "/" }, { label: "Cart" }]}
+            className="mb-3"
+          />
           <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#174D32]">
             Your Wellness Cart
           </h1>
         </Container>
       </section>
 
-      <section className="py-12 sm:py-16 bg-white">
+      <section className="py-16 sm:py-24 bg-white min-h-[52vh] flex items-center">
         <Container>
           {loading ? (
             <div className="h-48 rounded-2xl border border-[#DCE5D8] bg-[#F8F5E9]/50 animate-pulse" />
           ) : items.length === 0 ? (
-            <div className="mx-auto max-w-lg rounded-3xl border border-[#DCE5D8] bg-[#F8F5E9]/60 p-10 text-center space-y-4">
-              <h2 className="font-display text-2xl font-semibold text-[#174D32]">
+            <div className="mx-auto w-full max-w-2xl md:min-w-[540px] rounded-3xl border border-[#DCE5D8] bg-[#F8F5E9]/60 px-6 py-12 sm:px-12 sm:py-16 text-center space-y-5">
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#174D32]">
                 Your cart is empty
               </h2>
-              <p className="text-sm text-[#4A5D52]">
-                Explore our Ayurvedic formulations and add your chosen blend to get started.
+              <p className="mx-auto max-w-md text-sm sm:text-base text-[#4A5D52] leading-relaxed">
+                Explore our two signature Ayurvedic formulations and add your chosen blend to
+                get started.
               </p>
               <div className="pt-2">
-                <Button href="/shop" variant="primary" size="md">
+                <Button href="/shop" variant="primary" size="lg">
                   Explore Shop
                   <ArrowRightIcon className="h-4 w-4" />
                 </Button>
