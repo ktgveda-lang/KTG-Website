@@ -12,7 +12,6 @@ import {
   CartIcon,
   CloseIcon,
   MenuIcon,
-  SearchIcon,
   UserIcon,
 } from "@/components/ui/Icons";
 
@@ -30,7 +29,6 @@ export function Navbar() {
   const { itemCount } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -93,14 +91,6 @@ export function Navbar() {
           {/* Action Icons */}
           <div className="flex items-center gap-0.5 min-[360px]:gap-1 sm:gap-2">
             <IconButton
-              label={searchOpen ? "Close search" : "Open search"}
-              aria-expanded={searchOpen}
-              onClick={() => setSearchOpen((prev) => !prev)}
-            >
-              <SearchIcon className="h-5 w-5" />
-            </IconButton>
-
-            <IconButton
               label={isAuthenticated ? "My account" : "Sign in"}
               title={isAuthenticated ? "My Account" : "Sign In"}
               onClick={() => router.push(isAuthenticated ? "/account" : "/login")}
@@ -132,29 +122,6 @@ export function Navbar() {
             </IconButton>
           </div>
         </div>
-
-        {/* Visual Search Bar */}
-        {searchOpen && (
-          <div className="border-t border-[#DCE5D8] py-3">
-            <form
-              onSubmit={(e) => e.preventDefault()}
-              className="flex items-center gap-2 max-w-xl mx-auto"
-            >
-              <input
-                type="search"
-                placeholder="Search Ayurvedic herbs, oils, or wellness formulations..."
-                aria-label="Search products"
-                className="w-full rounded-full border border-[#DCE5D8] bg-white px-4 py-2.5 text-base sm:text-sm text-[#15241C] placeholder:text-[#4A5D52]/70 outline-none focus:border-[#397A50] min-h-11"
-              />
-              <button
-                type="submit"
-                className="rounded-full bg-[#174D32] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#113B26] transition min-h-11 cursor-pointer"
-              >
-                Search
-              </button>
-            </form>
-          </div>
-        )}
       </Container>
 
       {/* Mobile Navigation Drawer */}

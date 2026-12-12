@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { getCmsPageBySlug, type CmsPageData } from "@/services/cms";
+import { sanitizeRichHtml } from "@/lib/sanitizeHtml";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
@@ -142,7 +143,7 @@ export function AboutPageView() {
               {cmsPage?.content ? (
                 <div
                   className="prose prose-emerald max-w-none text-[#4A5D52]"
-                  dangerouslySetInnerHTML={{ __html: cmsPage.content }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(cmsPage.content) }}
                 />
               ) : (
                 <>
