@@ -1,13 +1,8 @@
 "use client";
-
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  getProductPricing,
-  getProductSpecifications,
-  type ProductDetail,
-} from "@/lib/products";
+import { getProductPricing, getProductSpecifications, type ProductDetail, } from "@/lib/products";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
@@ -19,60 +14,40 @@ import { ProductReviewsList } from "./ProductReviewsList";
 import { TwoProductRoutine } from "./TwoProductRoutine";
 import { AyurvedicDisclaimer } from "./AyurvedicDisclaimer";
 import FaqSection from "@/components/home/FaqSection";
-
 interface Props {
-  product: ProductDetail;
-  relatedProduct?: ProductDetail | null;
+    product: ProductDetail;
+    relatedProduct?: ProductDetail | null;
 }
-
 const RITUAL_PHASES = ["Morning", "Midday / Mealtime", "Evening", "Consistency"];
-
-/**
- * Product 1 PDP: Sticky Editorial Apothecary Layout
- */
 export function ProductDetailOne({ product, relatedProduct }: Props) {
-  const images = product.images?.length ? product.images : ["/images/hero-ayurveda.jpg"];
-  const ingredients = product.ingredientCards || [];
-  const [activeHerbIdx, setActiveHerbIdx] = useState(0);
-
-  const { sellingPrice, originalPrice, discountPercent } = getProductPricing(product);
-  const specs = getProductSpecifications(product);
-  const rating = product.avgRating ?? product.rating;
-  const hasRating = typeof rating === "number" && rating > 0;
-
-  const activeHerb = ingredients[activeHerbIdx] || ingredients[0];
-  const activeHerbImg =
-    activeHerb?.icon && (activeHerb.icon.startsWith("/") || activeHerb.icon.startsWith("http"))
-      ? activeHerb.icon
-      : "/images/hero-ayurveda.jpg";
-
-  return (
-    <div className="pb-16 md:pb-0">
-      {/* A. Asymmetric 7 / 5 Sticky-Info Editorial Hero */}
+    const images = product.images?.length ? product.images : ["/images/hero-ayurveda.jpg"];
+    const ingredients = product.ingredientCards || [];
+    const [activeHerbIdx, setActiveHerbIdx] = useState(0);
+    const { sellingPrice, originalPrice, discountPercent } = getProductPricing(product);
+    const specs = getProductSpecifications(product);
+    const rating = product.avgRating ?? product.rating;
+    const hasRating = typeof rating === "number" && rating > 0;
+    const activeHerb = ingredients[activeHerbIdx] || ingredients[0];
+    const activeHerbImg = activeHerb?.icon && (activeHerb.icon.startsWith("/") || activeHerb.icon.startsWith("http"))
+        ? activeHerb.icon
+        : "/images/hero-ayurveda.jpg";
+    return (<div className="pb-16 md:pb-0">
+      
       <section className="bg-[#F8F5E9] pt-8 pb-16 sm:pt-12 sm:pb-24 border-b border-[#DCE5D8]">
         <Container>
-          <Breadcrumb
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Shop", href: "/shop" },
-              { label: product.name },
-            ]}
-            className="mb-8"
-          />
+          <Breadcrumb items={[
+            { label: "Home", href: "/" },
+            { label: "Shop", href: "/shop" },
+            { label: product.name },
+        ]} className="mb-8"/>
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14 items-start">
-            {/* Left 7-Col Scroll-Paced Gallery Stage */}
+            
             <div className="lg:col-span-7">
-              <ProductGalleryStage
-                images={images}
-                productName={product.name}
-                discountPercent={discountPercent}
-                video={product.video}
-                mode="editorial-scroll"
-              />
+              <ProductGalleryStage images={images} productName={product.name} discountPercent={discountPercent} video={product.video} mode="editorial-scroll"/>
             </div>
 
-            {/* Right 5-Col Sticky Purchase & Editorial Column */}
+            
             <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
               <div className="space-y-3 border-b border-[#DCE5D8] pb-5">
                 <SectionEyebrow>
@@ -88,77 +63,55 @@ export function ProductDetailOne({ product, relatedProduct }: Props) {
                     <span className="font-display text-3xl font-semibold text-[#15241C]">
                       ₹{sellingPrice.toLocaleString("en-IN")}
                     </span>
-                    {originalPrice && (
-                      <span className="text-base text-[#4A5D52] line-through">
+                    {originalPrice && (<span className="text-base text-[#4A5D52] line-through">
                         ₹{originalPrice.toLocaleString("en-IN")}
-                      </span>
-                    )}
+                      </span>)}
                   </div>
 
-                  {hasRating && (
-                    <a
-                      href="#reviews"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#174D32] underline decoration-[#DCE5D8] underline-offset-4 hover:decoration-[#174D32]"
-                    >
-                      <StarIcon className="h-3.5 w-3.5 text-[#C59B27]" />
+                  {hasRating && (<a href="#reviews" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#174D32] underline decoration-[#DCE5D8] underline-offset-4 hover:decoration-[#174D32]">
+                      <StarIcon className="h-3.5 w-3.5 text-[#C59B27]"/>
                       <span>{rating.toFixed(1)}</span>
-                      {typeof product.reviewCount === "number" && product.reviewCount > 0 && (
-                        <span className="text-[#4A5D52]">({product.reviewCount} reviews)</span>
-                      )}
-                    </a>
-                  )}
+                      {typeof product.reviewCount === "number" && product.reviewCount > 0 && (<span className="text-[#4A5D52]">({product.reviewCount} reviews)</span>)}
+                    </a>)}
                 </div>
               </div>
 
-              {product.description && (
-                <p className="text-sm sm:text-base text-[#4A5D52] leading-relaxed">
+              {product.description && (<p className="text-sm sm:text-base text-[#4A5D52] leading-relaxed">
                   {product.description}
-                </p>
-              )}
+                </p>)}
 
-              <ProductPurchaseBox product={product} />
+              <ProductPurchaseBox product={product}/>
 
-              {/* Open Hairline Package Highlights (No Boxed Card) */}
-              {product.whatsInBox && product.whatsInBox.length > 0 && (
-                <div className="pt-2 space-y-2.5">
+              
+              {product.whatsInBox && product.whatsInBox.length > 0 && (<div className="pt-2 space-y-2.5">
                   <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#397A50]">
                     Inside This Formulation
                   </h2>
                   <ul className="border-t border-[#DCE5D8] divide-y divide-[#DCE5D8] text-xs sm:text-sm text-[#4A5D52]">
-                    {product.whatsInBox.map((item) => (
-                      <li key={item} className="py-2.5 flex items-center justify-between gap-3">
+                    {product.whatsInBox.map((item) => (<li key={item} className="py-2.5 flex items-center justify-between gap-3">
                         <span>{item}</span>
                         <span className="text-[#397A50] font-semibold">&mdash;</span>
-                      </li>
-                    ))}
+                      </li>))}
                   </ul>
-                </div>
-              )}
+                </div>)}
             </div>
           </div>
         </Container>
       </section>
 
-      {/* B. Editorial Section Jump Bar */}
-      <nav
-        aria-label="Product sections"
-        className="hidden md:block border-b border-[#DCE5D8] bg-white/95 backdrop-blur-sm sticky top-16 sm:top-20 z-30"
-      >
+      
+      <nav aria-label="Product sections" className="hidden md:block border-b border-[#DCE5D8] bg-white/95 backdrop-blur-sm sticky top-16 sm:top-20 z-30">
         <Container>
           <div className="flex items-center gap-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#4A5D52]">
             <a href="#story" className="hover:text-[#174D32] transition-colors">
               Why It Exists
             </a>
-            {ingredients.length > 0 && (
-              <a href="#botanicals" className="hover:text-[#174D32] transition-colors">
+            {ingredients.length > 0 && (<a href="#botanicals" className="hover:text-[#174D32] transition-colors">
                 Botanicals
-              </a>
-            )}
-            {(product.howToUse?.length || specs.length) ? (
-              <a href="#ritual" className="hover:text-[#174D32] transition-colors">
+              </a>)}
+            {(product.howToUse?.length || specs.length) ? (<a href="#ritual" className="hover:text-[#174D32] transition-colors">
                 Daily Ritual &amp; Specs
-              </a>
-            ) : null}
+              </a>) : null}
             <a href="#reviews" className="hover:text-[#174D32] transition-colors">
               Reviews
             </a>
@@ -169,7 +122,7 @@ export function ProductDetailOne({ product, relatedProduct }: Props) {
         </Container>
       </nav>
 
-      {/* C. Deep Forest Formulation Story Band */}
+      
       <section id="story" className="bg-[#174D32] text-white py-20 sm:py-28">
         <Container>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
@@ -216,9 +169,8 @@ export function ProductDetailOne({ product, relatedProduct }: Props) {
         </Container>
       </section>
 
-      {/* D. Interactive Botanical Specimen Explorer (Zero 3-Col Card Grids) */}
-      {ingredients.length > 0 && (
-        <section id="botanicals" className="bg-white py-20 sm:py-28">
+      
+      {ingredients.length > 0 && (<section id="botanicals" className="bg-white py-20 sm:py-28">
           <Container>
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
@@ -230,19 +182,12 @@ export function ProductDetailOne({ product, relatedProduct }: Props) {
             </div>
 
             <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14 items-start">
-              {/* Left Active Specimen */}
+              
               <div className="lg:col-span-5">
                 <div className="relative aspect-square w-full overflow-hidden rounded-[2rem] border border-[#DCE5D8] bg-[#F8F5E9]">
-                  <Image
-                    src={activeHerbImg}
-                    alt={activeHerb?.title || product.name}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 38vw"
-                    className="object-contain p-3"
-                  />
+                  <Image src={activeHerbImg} alt={activeHerb?.title || product.name} fill sizes="(max-width: 1024px) 100vw, 38vw" className="object-contain p-3"/>
                 </div>
-                {activeHerb && (
-                  <div className="mt-5 space-y-2">
+                {activeHerb && (<div className="mt-5 space-y-2">
                     <div className="flex items-baseline justify-between border-b border-[#DCE5D8] pb-3">
                       <h3 className="font-display text-2xl font-semibold text-[#174D32]">
                         {activeHerb.title}
@@ -251,62 +196,39 @@ export function ProductDetailOne({ product, relatedProduct }: Props) {
                         Botanical Highlight
                       </span>
                     </div>
-                    {activeHerb.text && (
-                      <p className="text-sm sm:text-base text-[#4A5D52] leading-relaxed">
+                    {activeHerb.text && (<p className="text-sm sm:text-base text-[#4A5D52] leading-relaxed">
                         {activeHerb.text}
-                      </p>
-                    )}
-                  </div>
-                )}
+                      </p>)}
+                  </div>)}
               </div>
 
-              {/* Right Interactive Herb Ledger */}
+              
               <div className="lg:col-span-7 border-t border-b border-[#DCE5D8] divide-y divide-[#DCE5D8]">
                 {ingredients.map((card, idx) => {
-                  const selected = idx === activeHerbIdx;
-                  return (
-                    <button
-                      key={card.title}
-                      type="button"
-                      onClick={() => setActiveHerbIdx(idx)}
-                      onMouseEnter={() => setActiveHerbIdx(idx)}
-                      className={`w-full text-left py-5 px-4 sm:px-6 transition-colors flex items-start justify-between gap-4 cursor-pointer min-h-11 ${
-                        selected ? "bg-[#F8F5E9]" : "bg-white hover:bg-[#F8F5E9]/50"
-                      }`}
-                    >
+                const selected = idx === activeHerbIdx;
+                return (<button key={card.title} type="button" onClick={() => setActiveHerbIdx(idx)} onMouseEnter={() => setActiveHerbIdx(idx)} className={`w-full text-left py-5 px-4 sm:px-6 transition-colors flex items-start justify-between gap-4 cursor-pointer min-h-11 ${selected ? "bg-[#F8F5E9]" : "bg-white hover:bg-[#F8F5E9]/50"}`}>
                       <div>
                         <span className="block font-display text-xl sm:text-2xl font-semibold text-[#174D32]">
                           {card.title}
                         </span>
-                        {card.text && (
-                          <span className="mt-1 block text-xs sm:text-sm text-[#4A5D52] leading-relaxed">
+                        {card.text && (<span className="mt-1 block text-xs sm:text-sm text-[#4A5D52] leading-relaxed">
                             {card.text}
-                          </span>
-                        )}
+                          </span>)}
                       </div>
-                      <span
-                        aria-hidden="true"
-                        className={`mt-1 text-sm font-semibold shrink-0 ${
-                          selected ? "text-[#174D32]" : "text-[#4A5D52]/40"
-                        }`}
-                      >
+                      <span aria-hidden="true" className={`mt-1 text-sm font-semibold shrink-0 ${selected ? "text-[#174D32]" : "text-[#4A5D52]/40"}`}>
                         &rarr;
                       </span>
-                    </button>
-                  );
-                })}
+                    </button>);
+            })}
               </div>
             </div>
           </Container>
-        </section>
-      )}
+        </section>)}
 
-      {/* E. Daily Ritual Timeline & Borderless Specifications */}
-      {((product.howToUse && product.howToUse.length > 0) || specs.length > 0) && (
-        <section id="ritual" className="bg-[#F8F5E9] py-20 sm:py-28 border-t border-[#DCE5D8]">
+      
+      {((product.howToUse && product.howToUse.length > 0) || specs.length > 0) && (<section id="ritual" className="bg-[#F8F5E9] py-20 sm:py-28 border-t border-[#DCE5D8]">
           <Container className="grid grid-cols-1 gap-14 lg:grid-cols-12">
-            {product.howToUse && product.howToUse.length > 0 && (
-              <div className="lg:col-span-7 space-y-6">
+            {product.howToUse && product.howToUse.length > 0 && (<div className="lg:col-span-7 space-y-6">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
                     Daily Integration
@@ -317,49 +239,33 @@ export function ProductDetailOne({ product, relatedProduct }: Props) {
                 </div>
 
                 <ol className="border-t border-[#DCE5D8] divide-y divide-[#DCE5D8]">
-                  {product.howToUse.map((step, idx) => (
-                    <li
-                      key={`${step}-${idx}`}
-                      className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline"
-                    >
+                  {product.howToUse.map((step, idx) => (<li key={`${step}-${idx}`} className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
                       <span className="sm:col-span-4 text-sm font-semibold uppercase tracking-[0.14em] text-[#397A50]">
                         {RITUAL_PHASES[idx] || "Daily Step"}
                       </span>
                       <p className="sm:col-span-8 text-sm sm:text-base text-[#15241C] leading-relaxed">
                         {step}
                       </p>
-                    </li>
-                  ))}
+                    </li>))}
                 </ol>
-              </div>
-            )}
+              </div>)}
 
-            {specs.length > 0 && (
-              <div className="lg:col-span-5">
-                <ProductSpecificationsList
-                  specs={specs}
-                  eyebrow="Technical Sheet"
-                  title="Specifications"
-                />
-              </div>
-            )}
+            {specs.length > 0 && (<div className="lg:col-span-5">
+                <ProductSpecificationsList specs={specs} eyebrow="Technical Sheet" title="Specifications"/>
+              </div>)}
           </Container>
-        </section>
-      )}
+        </section>)}
 
-      {/* F. Verified Customer Experience (Histogram + Filters + Spotlight) */}
-      <ProductReviewsList productId={product._id} />
+      
+      <ProductReviewsList productId={product._id}/>
 
-      {/* G. FAQ & Wellness Note */}
+      
       <div id="faq">
         <FaqSection />
       </div>
       <AyurvedicDisclaimer />
 
-      {/* H. Two-Product Wellness Routine Pairing */}
-      {relatedProduct && (
-        <TwoProductRoutine currentProduct={product} companionProduct={relatedProduct} />
-      )}
-    </div>
-  );
+      
+      {relatedProduct && (<TwoProductRoutine currentProduct={product} companionProduct={relatedProduct}/>)}
+    </div>);
 }

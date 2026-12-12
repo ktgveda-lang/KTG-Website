@@ -1,5 +1,4 @@
 "use client";
-
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,31 +8,27 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Button } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import CenteredToast from "@/components/ui/CenteredToast";
-
 export function CartView() {
-  const { items, subtotal, loading, updateQuantity, removeFromCart } = useCart();
-  const [toast, setToast] = useState<{ type: "error" | "success"; message: string } | null>(null);
-  const [busyId, setBusyId] = useState<string | null>(null);
-
-  async function handleQtyChange(productId: string, nextQty: number) {
-    setBusyId(productId);
-    const res = await updateQuantity(productId, nextQty);
-    setBusyId(null);
-    if (!res.ok && res.message) {
-      setToast({ type: "error", message: res.message });
+    const { items, subtotal, loading, updateQuantity, removeFromCart } = useCart();
+    const [toast, setToast] = useState<{
+        type: "error" | "success";
+        message: string;
+    } | null>(null);
+    const [busyId, setBusyId] = useState<string | null>(null);
+    async function handleQtyChange(productId: string, nextQty: number) {
+        setBusyId(productId);
+        const res = await updateQuantity(productId, nextQty);
+        setBusyId(null);
+        if (!res.ok && res.message) {
+            setToast({ type: "error", message: res.message });
+        }
     }
-  }
-
-  return (
-    <>
-      {toast && <CenteredToast type={toast.type} message={toast.message} />}
+    return (<>
+      {toast && <CenteredToast type={toast.type} message={toast.message}/>}
 
       <section className="bg-[#F8F5E9] py-12 sm:py-16 border-b border-[#DCE5D8]">
         <Container>
-          <Breadcrumb
-            items={[{ label: "Home", href: "/" }, { label: "Cart" }]}
-            className="mb-3"
-          />
+          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Cart" }]} className="mb-3"/>
           <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#174D32]">
             Your Wellness Cart
           </h1>
@@ -42,10 +37,7 @@ export function CartView() {
 
       <section className="py-16 sm:py-24 bg-white min-h-[52vh] flex items-center">
         <Container>
-          {loading ? (
-            <div className="h-48 rounded-2xl border border-[#DCE5D8] bg-[#F8F5E9]/50 animate-pulse" />
-          ) : items.length === 0 ? (
-            <div className="mx-auto w-full max-w-2xl md:min-w-[540px] rounded-3xl border border-[#DCE5D8] bg-[#F8F5E9]/60 px-6 py-12 sm:px-12 sm:py-16 text-center space-y-5">
+          {loading ? (<div className="h-48 rounded-2xl border border-[#DCE5D8] bg-[#F8F5E9]/50 animate-pulse"/>) : items.length === 0 ? (<div className="mx-auto w-full max-w-2xl md:min-w-[540px] rounded-3xl border border-[#DCE5D8] bg-[#F8F5E9]/60 px-6 py-12 sm:px-12 sm:py-16 text-center space-y-5">
               <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#174D32]">
                 Your cart is empty
               </h2>
@@ -56,50 +48,30 @@ export function CartView() {
               <div className="pt-2">
                 <Button href="/shop" variant="primary" size="lg">
                   Explore Shop
-                  <ArrowRightIcon className="h-4 w-4" />
+                  <ArrowRightIcon className="h-4 w-4"/>
                 </Button>
               </div>
-            </div>
-          ) : (
-            <div className="grid gap-10 lg:grid-cols-12 items-start">
-              {/* Items list */}
+            </div>) : (<div className="grid gap-10 lg:grid-cols-12 items-start">
+              
               <div className="lg:col-span-8 space-y-4">
-                {items.map((item) => (
-                  <div
-                    key={item.productId}
-                    className="flex flex-col sm:flex-row gap-5 rounded-2xl border border-[#DCE5D8] bg-[#F8F5E9]/40 p-5"
-                  >
-                    <Link
-                      href={`/shop/${item.slug}`}
-                      className="relative h-28 w-full sm:w-32 shrink-0 overflow-hidden rounded-xl border border-[#DCE5D8] bg-white"
-                    >
-                      <Image
-                        src={item.image}
-                        alt={item.name}
-                        fill
-                        sizes="128px"
-                        className="object-contain p-1"
-                      />
+                {items.map((item) => (<div key={item.productId} className="flex flex-col sm:flex-row gap-5 rounded-2xl border border-[#DCE5D8] bg-[#F8F5E9]/40 p-5">
+                    <Link href={`/shop/${item.slug}`} className="relative h-28 w-full sm:w-32 shrink-0 overflow-hidden rounded-xl border border-[#DCE5D8] bg-white">
+                      <Image src={item.image} alt={item.name} fill sizes="128px" className="object-contain p-1"/>
                     </Link>
 
                     <div className="flex flex-1 flex-col justify-between gap-3">
                       <div className="flex items-start justify-between gap-4">
                         <div>
-                          <Link
-                            href={`/shop/${item.slug}`}
-                            className="font-display text-xl font-semibold text-[#174D32] hover:text-[#397A50]"
-                          >
+                          <Link href={`/shop/${item.slug}`} className="font-display text-xl font-semibold text-[#174D32] hover:text-[#397A50]">
                             {item.name}
                           </Link>
                           <div className="mt-1 flex items-baseline gap-2">
                             <span className="text-sm font-semibold text-[#15241C]">
                               ₹{item.price.toLocaleString("en-IN")}
                             </span>
-                            {item.originalPrice && item.originalPrice > item.price && (
-                              <span className="text-xs text-[#4A5D52] line-through">
+                            {item.originalPrice && item.originalPrice > item.price && (<span className="text-xs text-[#4A5D52] line-through">
                                 ₹{item.originalPrice.toLocaleString("en-IN")}
-                              </span>
-                            )}
+                              </span>)}
                           </div>
                         </div>
 
@@ -110,43 +82,26 @@ export function CartView() {
 
                       <div className="flex items-center justify-between gap-4">
                         <div className="inline-flex items-center rounded-full border border-[#DCE5D8] bg-white text-[#174D32]">
-                          <button
-                            type="button"
-                            disabled={busyId === item.productId || item.quantity <= 1}
-                            onClick={() => handleQtyChange(item.productId, item.quantity - 1)}
-                            aria-label="Decrease quantity"
-                            className="px-3 py-1.5 text-sm font-semibold disabled:opacity-40 cursor-pointer"
-                          >
+                          <button type="button" disabled={busyId === item.productId || item.quantity <= 1} onClick={() => handleQtyChange(item.productId, item.quantity - 1)} aria-label="Decrease quantity" className="px-3 py-1.5 text-sm font-semibold disabled:opacity-40 cursor-pointer">
                             −
                           </button>
                           <span className="min-w-8 text-center text-sm font-semibold">
                             {item.quantity}
                           </span>
-                          <button
-                            type="button"
-                            disabled={busyId === item.productId}
-                            onClick={() => handleQtyChange(item.productId, item.quantity + 1)}
-                            aria-label="Increase quantity"
-                            className="px-3 py-1.5 text-sm font-semibold disabled:opacity-40 cursor-pointer"
-                          >
+                          <button type="button" disabled={busyId === item.productId} onClick={() => handleQtyChange(item.productId, item.quantity + 1)} aria-label="Increase quantity" className="px-3 py-1.5 text-sm font-semibold disabled:opacity-40 cursor-pointer">
                             +
                           </button>
                         </div>
 
-                        <button
-                          type="button"
-                          onClick={() => removeFromCart(item.productId)}
-                          className="text-xs font-medium text-red-600 hover:text-red-700 underline underline-offset-4 cursor-pointer"
-                        >
+                        <button type="button" onClick={() => removeFromCart(item.productId)} className="text-xs font-medium text-red-600 hover:text-red-700 underline underline-offset-4 cursor-pointer">
                           Remove
                         </button>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  </div>))}
               </div>
 
-              {/* Order summary */}
+              
               <div className="lg:col-span-4 rounded-2xl border border-[#DCE5D8] bg-[#F8F5E9] p-6 space-y-5">
                 <h2 className="font-display text-2xl font-semibold text-[#174D32]">
                   Order Summary
@@ -166,20 +121,15 @@ export function CartView() {
 
                 <Button href="/checkout" variant="primary" size="lg" className="w-full">
                   Proceed to Checkout
-                  <ArrowRightIcon className="h-4 w-4" />
+                  <ArrowRightIcon className="h-4 w-4"/>
                 </Button>
 
-                <Link
-                  href="/shop"
-                  className="block text-center text-xs font-medium text-[#174D32] hover:underline underline-offset-4"
-                >
+                <Link href="/shop" className="block text-center text-xs font-medium text-[#174D32] hover:underline underline-offset-4">
                   Continue Shopping
                 </Link>
               </div>
-            </div>
-          )}
+            </div>)}
         </Container>
       </section>
-    </>
-  );
+    </>);
 }

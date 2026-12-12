@@ -8,10 +8,8 @@ import SpecialOffers from "@/components/home/SpecialOffers";
 import FaqSection from "@/components/home/FaqSection";
 import NewsletterSection from "@/components/home/NewsletterSection";
 import ErrorBoundary from "@/components/ui/ErrorBoundary";
-
 export default function HomePage() {
-  return (
-    <>
+    return (<>
       <HeroSection />
 
       <ErrorBoundary fallback={<p className="text-center py-8 text-red-600">Failed to load featured products.</p>}>
@@ -45,6 +43,5 @@ export default function HomePage() {
       <ErrorBoundary fallback={null}>
         <NewsletterSection />
       </ErrorBoundary>
-    </>
-  );
+    </>);
 }

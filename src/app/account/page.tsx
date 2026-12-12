@@ -1,5 +1,4 @@
 "use client";
-
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Api } from "@/lib/api";
@@ -7,86 +6,77 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SkeletonBox } from "@/components/ui/Skeleton";
 import { useAuth } from "@/context/AuthContext";
-
 interface OrderItemSummary {
-  name: string;
-  quantity: number;
-  price: number;
-  total?: number;
+    name: string;
+    quantity: number;
+    price: number;
+    total?: number;
 }
-
 interface CustomerOrder {
-  _id: string;
-  orderNumber?: string;
-  createdAt: string;
-  totalAmount: number;
-  paymentMethod: string;
-  paymentStatus: string;
-  orderStatus: string;
-  items?: OrderItemSummary[];
+    _id: string;
+    orderNumber?: string;
+    createdAt: string;
+    totalAmount: number;
+    paymentMethod: string;
+    paymentStatus: string;
+    orderStatus: string;
+    items?: OrderItemSummary[];
 }
-
 interface MyOrdersResponse {
-  data?: {
-    data?: CustomerOrder[];
-  };
-}
-
-export default function AccountPage() {
-  const router = useRouter();
-  const { user, loading, isAuthenticated, logout } = useAuth();
-  const [orders, setOrders] = useState<CustomerOrder[]>([]);
-  const [ordersLoading, setOrdersLoading] = useState(false);
-
-  useEffect(() => {
-    if (!loading && !isAuthenticated) {
-      router.replace("/login?next=/account");
-    }
-  }, [loading, isAuthenticated, router]);
-
-  useEffect(() => {
-    if (!isAuthenticated) return;
-    let active = true;
-    Api<MyOrdersResponse>("get", "/orders/my")
-      .then((res) => {
-        if (active) setOrders(res?.data?.data || []);
-      })
-      .catch(() => null)
-      .finally(() => {
-        if (active) setOrdersLoading(false);
-      });
-    return () => {
-      active = false;
+    data?: {
+        data?: CustomerOrder[];
     };
-  }, [isAuthenticated]);
-
-  if (loading || !isAuthenticated || !user) {
-    return (
-      <section className="bg-[#F8F5E9] py-12 sm:py-16">
+}
+export default function AccountPage() {
+    const router = useRouter();
+    const { user, loading, isAuthenticated, logout } = useAuth();
+    const [orders, setOrders] = useState<CustomerOrder[]>([]);
+    const [ordersLoading, setOrdersLoading] = useState(false);
+    useEffect(() => {
+        if (!loading && !isAuthenticated) {
+            router.replace("/login?next=/account");
+        }
+    }, [loading, isAuthenticated, router]);
+    useEffect(() => {
+        if (!isAuthenticated)
+            return;
+        let active = true;
+        Api<MyOrdersResponse>("get", "/orders/my")
+            .then((res) => {
+            if (active)
+                setOrders(res?.data?.data || []);
+        })
+            .catch(() => null)
+            .finally(() => {
+            if (active)
+                setOrdersLoading(false);
+        });
+        return () => {
+            active = false;
+        };
+    }, [isAuthenticated]);
+    if (loading || !isAuthenticated || !user) {
+        return (<section className="bg-[#F8F5E9] py-12 sm:py-16">
         <Container className="space-y-8">
           <div className="mx-auto max-w-3xl rounded-3xl border border-[#DCE5D8] bg-white p-6 sm:p-10 space-y-5">
-            <SkeletonBox className="h-8 w-56" />
-            <SkeletonBox className="h-5 w-full" />
-            <SkeletonBox className="h-5 w-4/5" />
-            <SkeletonBox className="h-5 w-2/3" />
+            <SkeletonBox className="h-8 w-56"/>
+            <SkeletonBox className="h-5 w-full"/>
+            <SkeletonBox className="h-5 w-4/5"/>
+            <SkeletonBox className="h-5 w-2/3"/>
           </div>
           <div className="mx-auto max-w-3xl rounded-3xl border border-[#DCE5D8] bg-white p-6 sm:p-10 space-y-4">
-            <SkeletonBox className="h-7 w-40" />
-            <SkeletonBox className="h-24 w-full rounded-2xl" />
-            <SkeletonBox className="h-24 w-full rounded-2xl" />
+            <SkeletonBox className="h-7 w-40"/>
+            <SkeletonBox className="h-24 w-full rounded-2xl"/>
+            <SkeletonBox className="h-24 w-full rounded-2xl"/>
           </div>
         </Container>
-      </section>
-    );
-  }
-
-  function handleLogout() {
-    logout();
-    router.replace("/login");
-  }
-
-  return (
-    <section className="bg-[#F8F5E9] py-12 sm:py-16">
+      </section>);
+    }
+    function handleLogout() {
+        logout();
+        router.replace("/login");
+    }
+    return (<section className="bg-[#F8F5E9] py-12 sm:py-16">
       <Container className="space-y-8">
         <div className="mx-auto max-w-3xl rounded-3xl border border-[#DCE5D8] bg-white p-6 sm:p-10 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#DCE5D8] pb-6">
@@ -123,7 +113,7 @@ export default function AccountPage() {
           </dl>
         </div>
 
-        {/* My Orders */}
+        
         <div className="mx-auto max-w-3xl rounded-3xl border border-[#DCE5D8] bg-white p-6 sm:p-10 shadow-sm space-y-5">
           <div className="flex items-center justify-between gap-4 border-b border-[#DCE5D8] pb-4">
             <h2 className="font-display text-2xl font-semibold text-[#174D32]">
@@ -134,22 +124,13 @@ export default function AccountPage() {
             </Button>
           </div>
 
-          {ordersLoading ? (
-            <div className="space-y-3">
-              <SkeletonBox className="h-24 w-full rounded-2xl" />
-              <SkeletonBox className="h-24 w-full rounded-2xl" />
-            </div>
-          ) : orders.length === 0 ? (
-            <p className="text-sm text-[#4A5D52]">
+          {ordersLoading ? (<div className="space-y-3">
+              <SkeletonBox className="h-24 w-full rounded-2xl"/>
+              <SkeletonBox className="h-24 w-full rounded-2xl"/>
+            </div>) : orders.length === 0 ? (<p className="text-sm text-[#4A5D52]">
               You haven&apos;t placed any orders yet.
-            </p>
-          ) : (
-            <div className="space-y-4">
-              {orders.map((order) => (
-                <div
-                  key={order._id}
-                  className="rounded-2xl border border-[#DCE5D8] bg-[#F8F5E9]/40 p-5 space-y-3"
-                >
+            </p>) : (<div className="space-y-4">
+              {orders.map((order) => (<div key={order._id} className="rounded-2xl border border-[#DCE5D8] bg-[#F8F5E9]/40 p-5 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                     <div>
                       <span className="font-semibold text-[#174D32]">
@@ -169,31 +150,24 @@ export default function AccountPage() {
                     </div>
                   </div>
 
-                  {order.items && order.items.length > 0 && (
-                    <ul className="space-y-1 text-xs text-[#4A5D52] border-t border-[#DCE5D8]/70 pt-2">
-                      {order.items.map((item, idx) => (
-                        <li key={idx} className="flex justify-between">
+                  {order.items && order.items.length > 0 && (<ul className="space-y-1 text-xs text-[#4A5D52] border-t border-[#DCE5D8]/70 pt-2">
+                      {order.items.map((item, idx) => (<li key={idx} className="flex justify-between">
                           <span>
                             {item.name} × {item.quantity}
                           </span>
                           <span className="font-medium text-[#15241C]">
                             ₹{Number(item.total || item.price * item.quantity).toLocaleString("en-IN")}
                           </span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                        </li>))}
+                    </ul>)}
 
                   <div className="flex justify-between border-t border-[#DCE5D8]/70 pt-2 text-sm font-semibold text-[#174D32]">
                     <span>Total</span>
                     <span>₹{Number(order.totalAmount || 0).toLocaleString("en-IN")}</span>
                   </div>
-                </div>
-              ))}
-            </div>
-          )}
+                </div>))}
+            </div>)}
         </div>
       </Container>
-    </section>
-  );
+    </section>);
 }
