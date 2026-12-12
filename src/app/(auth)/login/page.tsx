@@ -105,6 +105,8 @@ function LoginFormContent() {
             setError(err instanceof Error ? err.message : "Could not resend verification code.");
         }
     }
+    if (authLoading || isAuthenticated)
+        return null;
     return (<AuthLayout title={otpToken ? "Verify Sign In" : "Welcome Back"} subtitle={otpToken
             ? "Enter the verification code sent to your email."
             : "Enter your email and password to access your account."} footer={<>

@@ -1,17 +1,19 @@
 "use client";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useState, type FormEvent } from "react";
 import { AuthButton } from "@/components/auth/AuthButton";
 import { AuthLayout } from "@/components/auth/AuthLayout";
 import { FormError } from "@/components/auth/FormError";
 import { FormSuccessMessage } from "@/components/auth/FormSuccessMessage";
 import { PasswordInput } from "@/components/auth/PasswordInput";
+import { useAuth } from "@/context/AuthContext";
 import { resetPasswordSchema } from "@/lib/schemas";
 import { changePassword } from "@/services/auth";
 function ResetPasswordContent() {
     const router = useRouter();
     const searchParams = useSearchParams();
+    const { isAuthenticated, loading: authLoading } = useAuth();
     const token = searchParams?.get("token") || "";
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
@@ -19,6 +21,13 @@ function ResetPasswordContent() {
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
     const [submitting, setSubmitting] = useState(false);
+    useEffect(() => {
+        if (!authLoading && isAuthenticated) {
+            router.replace("/account");
+        }
+    }, [authLoading, isAuthenticated, router]);
+    if (authLoading || isAuthenticated)
+        return null;
     async function handleSubmit(e: FormEvent) {
         e.preventDefault();
         if (submitting)
@@ -68,7 +77,7 @@ function ResetPasswordContent() {
         <FormSuccessMessage message={success}/>
 
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
-          <PasswordInput name="password" label="New Password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Min 8 chars, upper, lower & number" error={fieldErrors.password}/>
+          <PasswordInput name="password" label="New Password" autoComplete="new-password" showStrength value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Min 8 chars, upper, lower & number" error={fieldErrors.password}/>
 
           <PasswordInput name="confirmPassword" label="Confirm New Password" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Re-enter your new password" error={fieldErrors.confirmPassword}/>
 

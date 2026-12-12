@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import { HeroSection } from "@/components/home/HeroSection";
 import FeaturedProducts from "@/components/home/FeaturedProducts";
 import WhyChoose from "@/components/home/WhyChoose";
@@ -8,6 +10,24 @@ import SpecialOffers from "@/components/home/SpecialOffers";
 import FaqSection from "@/components/home/FaqSection";
 import NewsletterSection from "@/components/home/NewsletterSection";
 import ErrorBoundary from "@/components/ui/ErrorBoundary";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "KTG Veda | Ayurvedic Medicine & Blood-Sugar Wellness",
+  description:
+    "KTG Veda crafts two pure, small-batch Ayurvedic formulations—Jamun Beej Churna and Karela Methi Beej Churna—for mindful daily blood-sugar wellness.",
+  path: "/",
+  keywords: [
+    "KTG Veda",
+    "KTG Veda Ayurveda",
+    "KTG Veda Blood Sugar",
+    "KTG Veda Products",
+    "KTG Veda Wellness",
+    "KTG Veda Diabetes Support",
+    "KTG Veda Reviews",
+  ],
+  absoluteTitle: true,
+});
+
 export default function HomePage() {
     return (<>
       <HeroSection />

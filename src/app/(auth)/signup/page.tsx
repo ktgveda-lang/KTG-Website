@@ -9,11 +9,25 @@ import { FormError } from "@/components/auth/FormError";
 import { FormSuccessMessage } from "@/components/auth/FormSuccessMessage";
 import { PasswordInput } from "@/components/auth/PasswordInput";
 import { useAuth } from "@/context/AuthContext";
+import { unwrap } from "@/lib/api";
 import { signupSchema } from "@/lib/schemas";
-import { register } from "@/services/auth";
+import { login, normalizeUser, register } from "@/services/auth";
+
+function filterIndianMobile(raw: string): string {
+    const trimmed = raw.replace(/[^\d+]/g, "");
+    if (trimmed.startsWith("+91")) {
+        const digits = trimmed.slice(3).replace(/\D/g, "").slice(0, 10);
+        return `+91${digits}`;
+    }
+    if (trimmed.startsWith("+")) {
+        const digits = trimmed.slice(1).replace(/\D/g, "").slice(0, 12);
+        return `+${digits}`;
+    }
+    return trimmed.replace(/\D/g, "").slice(0, 10);
+}
 export default function SignupPage() {
     const router = useRouter();
-    const { isAuthenticated, loading: authLoading } = useAuth();
+    const { isAuthenticated, loading: authLoading, setSession } = useAuth();
     const [fullname, setFullname] = useState("");
     const [email, setEmail] = useState("");
     const [phone, setPhone] = useState("");
@@ -56,12 +70,34 @@ export default function SignupPage() {
         }
         setSubmitting(true);
         try {
-            await register({
+            const regRes = await register({
                 fullname: parsed.data.fullname,
                 email: parsed.data.email.toLowerCase(),
                 password: parsed.data.password,
                 ...(parsed.data.phone ? { phone: parsed.data.phone } : {}),
             });
+
+            const regExtra = unwrap(regRes).extra || {};
+            const regToken = regExtra.token ? String(regExtra.token) : "";
+            if (regToken) {
+                const rawUser = regExtra.user as Record<string, unknown> | undefined;
+                await setSession(regToken, rawUser && typeof rawUser === "object" ? normalizeUser(rawUser) : null);
+                setSuccess("Account created! Signing you in...");
+                router.replace("/account");
+                return;
+            }
+
+            const loginRes = await login({
+                email: parsed.data.email.toLowerCase(),
+                password: parsed.data.password,
+            });
+            if (!loginRes.requiresOtp) {
+                await setSession(loginRes.token, loginRes.user);
+                setSuccess("Account created! Signing you in...");
+                router.replace("/account");
+                return;
+            }
+
             setSuccess("Account created successfully. Redirecting to sign in...");
             setTimeout(() => {
                 router.push("/login?registered=1");
@@ -74,6 +110,8 @@ export default function SignupPage() {
             setSubmitting(false);
         }
     }
+    if (authLoading || isAuthenticated)
+        return null;
     return (<AuthLayout title="Create Account" subtitle="Begin your natural wellness journey with KTG Veda." illustrationHeadline="Pure Herbs, Mindful Rituals." illustrationSubtext="Create an account to save your favorite Ayurvedic formulations and manage your orders." footer={<>
           Already have an account?{" "}
           <Link href="/login" className="font-semibold text-[#174D32] hover:underline">
@@ -89,9 +127,9 @@ export default function SignupPage() {
 
           <AuthInput name="email" label="Email Address" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="e.g. priya@example.in" error={fieldErrors.email}/>
 
-          <AuthInput name="phone" label="Mobile Number" type="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 98765 43210" error={fieldErrors.phone}/>
+          <AuthInput name="phone" label="Mobile Number" type="tel" inputMode="tel" autoComplete="tel" maxLength={13} value={phone} onChange={(e) => setPhone(filterIndianMobile(e.target.value))} placeholder="+91 98765 43210" error={fieldErrors.phone}/>
 
-          <PasswordInput name="password" label="Password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Min 8 chars, upper, lower & number" error={fieldErrors.password}/>
+          <PasswordInput name="password" label="Password" autoComplete="new-password" showStrength value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Min 8 chars, upper, lower & number" error={fieldErrors.password}/>
 
           <PasswordInput name="confirmPassword" label="Confirm Password" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Re-enter your password" error={fieldErrors.confirmPassword}/>
 

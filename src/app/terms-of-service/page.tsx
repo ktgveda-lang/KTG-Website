@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { PolicyPageView } from "@/components/legal/PolicyPageView";
-export const metadata: Metadata = {
-    title: "Terms of Service",
-    description: "Terms of Service for KTG Veda Ayurvedic Medicine and Herbal Wellness.",
-};
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Terms of Service",
+  description: "Review the terms and conditions governing purchases and use of KTG Veda.",
+  path: "/terms-of-service",
+});
+
 export default function TermsOfServicePage() {
-    return <PolicyPageView slug="terms-of-service" fallbackTitle="Terms of Service"/>;
+  return <PolicyPageView slug="terms-of-service" fallbackTitle="Terms of Service" />;
 }

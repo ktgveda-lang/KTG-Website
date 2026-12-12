@@ -30,15 +30,15 @@ export const metadata: Metadata = {
     description: "Rooted in Nature. Made for Wellness. KTG Veda crafts pure, small-batch Ayurvedic formulations for everyday blood-sugar wellness.",
     keywords: [
         "KTG Veda",
+        "KTG Veda Ayurveda",
         "Ayurvedic medicine",
         "herbal wellness",
-        "blood sugar wellness",
+        "KTG Veda Blood Sugar",
+        "KTG Veda Wellness",
+        "KTG Veda Diabetes Support",
         "Ayurveda India",
         "natural remedies",
     ],
-    alternates: {
-        canonical: "/",
-    },
     appleWebApp: {
         capable: true,
         title: "KTG Veda",
@@ -69,6 +69,13 @@ export const metadata: Metadata = {
     robots: {
         index: true,
         follow: true,
+        googleBot: {
+            index: true,
+            follow: true,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+            "max-video-preview": -1,
+        },
     },
 };
 export default function RootLayout({ children, }: Readonly<{
@@ -79,22 +86,35 @@ export default function RootLayout({ children, }: Readonly<{
         "@graph": [
             {
                 "@type": "Organization",
+                "@id": `${SITE_URL}/#organization`,
                 name: "KTG Veda",
                 url: SITE_URL,
                 logo: `${SITE_URL}/images/ktg-veda-logo.jpg`,
                 sameAs: ["https://www.instagram.com/ktgveda/"],
-                description: "Ayurvedic wellness brand crafting two specialized small-batch botanical formulations in India.",
+                contactPoint: {
+                    "@type": "ContactPoint",
+                    email: "ktgveda@gmail.com",
+                    contactType: "customer service",
+                    areaServed: "IN",
+                    availableLanguage: ["English", "Hindi"],
+                },
+                description: "Ayurvedic wellness brand crafting two specialized small-batch botanical formulations for blood-sugar wellness in India.",
             },
             {
                 "@type": "WebSite",
+                "@id": `${SITE_URL}/#website`,
                 name: "KTG Veda",
                 url: SITE_URL,
+                inLanguage: "en-IN",
+                publisher: { "@id": `${SITE_URL}/#organization` },
             },
         ],
     };
-    return (<html lang="en" className={`${displayFont.variable} ${sansFont.variable}`}>
+    return (<html lang="en-IN" className={`${displayFont.variable} ${sansFont.variable}`}>
       <head>
+        <link rel="dns-prefetch" href="https://res.cloudinary.com"/>
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous"/>
+        <link rel="dns-prefetch" href="https://ktg-backend.onrender.com"/>
         <link rel="preconnect" href="https://ktg-backend.onrender.com" crossOrigin="anonymous"/>
       </head>
       <body className="min-h-screen bg-[#F8F5E9] text-[#15241C]">

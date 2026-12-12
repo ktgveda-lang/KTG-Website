@@ -111,5 +111,7 @@ export const changePassword = (body: {
 }) => Api<Raw>("post", "/auth/change-password", body, { token: null });
 export async function getProfile(): Promise<User> {
     const res = await Api<Raw>("get", "/auth/profile");
-    return normalizeUser(unwrap<Raw>(res).data);
+    const raw = unwrap<Raw>(res).data;
+    const userObj = (raw?.data && typeof raw.data === "object" ? raw.data : raw) as Raw;
+    return normalizeUser(userObj);
 }

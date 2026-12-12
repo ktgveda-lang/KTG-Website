@@ -18,6 +18,7 @@ export default function robots(): MetadataRoute.Robots {
                 ],
                 disallow: [
                     "/account",
+                    "/orders",
                     "/cart",
                     "/checkout",
                     "/login",

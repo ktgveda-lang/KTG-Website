@@ -7,10 +7,17 @@ import { AuthInput } from "@/components/auth/AuthInput";
 import { AuthLayout } from "@/components/auth/AuthLayout";
 import { FormError } from "@/components/auth/FormError";
 import { FormSuccessMessage } from "@/components/auth/FormSuccessMessage";
+import { useAuth } from "@/context/AuthContext";
 import { forgotPasswordSchema, otpSchema } from "@/lib/schemas";
 import { resendOtp, sendOtp, verifyOtp } from "@/services/auth";
 export default function ForgotPasswordPage() {
     const router = useRouter();
+    const { isAuthenticated, loading: authLoading } = useAuth();
+    useEffect(() => {
+        if (!authLoading && isAuthenticated) {
+            router.replace("/account");
+        }
+    }, [authLoading, isAuthenticated, router]);
     const [step, setStep] = useState<1 | 2>(1);
     const [email, setEmail] = useState("");
     const [otp, setOtp] = useState("");
@@ -96,6 +103,8 @@ export default function ForgotPasswordPage() {
             setSubmitting(false);
         }
     }
+    if (authLoading || isAuthenticated)
+        return null;
     return (<AuthLayout title={step === 1 ? "Forgot Password" : "Verify Email Code"} subtitle={step === 1
             ? "Enter your registered email address to receive a verification code."
             : `Enter the 4-digit code sent to ${email}.`} footer={<>
