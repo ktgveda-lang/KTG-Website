@@ -63,7 +63,7 @@ export function Navbar() {
               priority
             />
             <div className="flex flex-col leading-none">
-              <span className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[#174D32]">
+              <span className="font-display text-lg min-[360px]:text-xl sm:text-2xl font-semibold tracking-tight text-[#174D32] whitespace-nowrap">
                 KTG Veda
               </span>
             </div>
@@ -91,7 +91,7 @@ export function Navbar() {
           </nav>
 
           {/* Action Icons */}
-          <div className="flex items-center gap-1 sm:gap-2">
+          <div className="flex items-center gap-0.5 min-[360px]:gap-1 sm:gap-2">
             <IconButton
               label={searchOpen ? "Close search" : "Open search"}
               aria-expanded={searchOpen}

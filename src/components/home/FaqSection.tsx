@@ -3,9 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getCmsPageBySlug } from "@/services/cms";
-import { AyurvedicDivider, CornerBotanical } from "@/components/ui/BotanicalDecor";
+import { ArrowRightIcon } from "@/components/ui/Icons";
 
 interface FaqItem {
   question: string;
@@ -96,71 +95,79 @@ export default function FaqSection() {
   };
 
   return (
-    <section className="relative overflow-hidden py-16 sm:py-20 bg-[#F8F5E9]">
-      <CornerBotanical className="absolute -left-6 bottom-6 h-40 w-40 text-[#397A50]/12" />
+    <section className="bg-white py-20 sm:py-28">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <Container className="relative">
-        <SectionHeading
-          eyebrow="Support & Information"
-          title="Frequently Asked Questions"
-          description="Answers to common questions about ordering, delivery, payments, and customer support."
-          align="center"
-        />
-        <AyurvedicDivider className="mt-4" />
-
-        <div className="mt-10 max-w-3xl mx-auto space-y-3">
-          {faqs.map((item, idx) => {
-            const isOpen = openIndex === idx;
-            const panelId = `faq-panel-${idx}`;
-            const buttonId = `faq-button-${idx}`;
-
-            return (
-              <div
-                key={item.question}
-                className="rounded-2xl border border-[#DCE5D8] bg-white overflow-hidden"
-              >
-                <h3>
-                  <button
-                    id={buttonId}
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left font-display text-base sm:text-lg font-semibold text-[#174D32] hover:bg-[#F8F5E9]/50 transition cursor-pointer"
-                  >
-                    <span>{item.question}</span>
-                    <span
-                      aria-hidden="true"
-                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E9F1E5] text-[#174D32] text-lg leading-none"
-                    >
-                      {isOpen ? "−" : "+"}
-                    </span>
-                  </button>
-                </h3>
-                <div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  hidden={!isOpen}
-                  className="px-6 pb-5 text-sm text-[#4A5D52] leading-relaxed"
+      <Container>
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left Sticky Editorial Index */}
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-28 space-y-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
+                08 / Clarity &amp; Support
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#174D32]">
+                Frequently Asked Questions
+              </h2>
+              <p className="text-sm sm:text-base text-[#4A5D52] leading-relaxed">
+                Answers to common questions about ordering, delivery, payments, and customer
+                support.
+              </p>
+              <div className="pt-2">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#174D32] underline decoration-[#397A50]/50 underline-offset-6 hover:decoration-[#174D32] transition-colors min-h-11"
                 >
-                  {item.answer}
-                </div>
+                  Contact our support team
+                  <ArrowRightIcon className="h-3.5 w-3.5" />
+                </Link>
               </div>
-            );
-          })}
-        </div>
+            </div>
+          </div>
 
-        <p className="mt-8 text-center text-sm text-[#4A5D52]">
-          Have another question?{" "}
-          <Link href="/contact" className="font-semibold text-[#174D32] underline underline-offset-4 hover:text-[#397A50]">
-            Contact our support team
-          </Link>
-          .
-        </p>
+          {/* Right Borderless Hairline Accordion */}
+          <div className="lg:col-span-8 border-t border-b border-[#DCE5D8] divide-y divide-[#DCE5D8]">
+            {faqs.map((item, idx) => {
+              const isOpen = openIndex === idx;
+              const panelId = `faq-panel-${idx}`;
+              const buttonId = `faq-button-${idx}`;
+
+              return (
+                <div key={item.question}>
+                  <h3>
+                    <button
+                      id={buttonId}
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => setOpenIndex(isOpen ? null : idx)}
+                      className="flex w-full items-center justify-between gap-6 py-5 sm:py-6 text-left font-display text-lg sm:text-xl font-semibold text-[#174D32] hover:text-[#397A50] transition-colors cursor-pointer min-h-11"
+                    >
+                      <span>{item.question}</span>
+                      <span
+                        aria-hidden="true"
+                        className="shrink-0 text-xl font-normal text-[#397A50] leading-none"
+                      >
+                        {isOpen ? "−" : "+"}
+                      </span>
+                    </button>
+                  </h3>
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    hidden={!isOpen}
+                    className="pb-6 pr-8 text-sm sm:text-base text-[#4A5D52] leading-relaxed"
+                  >
+                    {item.answer}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </Container>
     </section>
   );

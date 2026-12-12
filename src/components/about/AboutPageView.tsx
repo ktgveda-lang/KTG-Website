@@ -5,60 +5,61 @@ import Image from "next/image";
 import Link from "next/link";
 import { getCmsPageBySlug, type CmsPageData } from "@/services/cms";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Button } from "@/components/ui/Button";
-import { ArrowRightIcon, CheckCircleIcon, LeafIcon } from "@/components/ui/Icons";
-import { FadeIn, ImageReveal, StaggerGrid, StaggerItem } from "@/components/ui/Motion";
-import {
-  AyurvedicDivider,
-  CornerBotanical,
-  MandalaWatermark,
-} from "@/components/ui/BotanicalDecor";
+import { ArrowRightIcon } from "@/components/ui/Icons";
+import { FadeIn, ImageReveal } from "@/components/ui/Motion";
 
-const PILLARS = [
+const CRAFT_STAGES = [
   {
-    title: "Classical Ayurvedic Roots",
-    description:
-      "Inspired by time-honored Ayurvedic principles that emphasize daily balance, mindful habits, and pure botanicals.",
+    num: "01",
+    title: "Ingredient Sourcing",
+    detail:
+      "We begin with botanicals—seeds, roots, and leaves—sourced for their classical place in traditional Ayurvedic routines rather than convenience or bulk pricing.",
   },
   {
-    title: "Focused Two-Product Range",
-    description:
-      "Rather than overwhelming catalogs, we focus on two thoughtfully crafted formulations for everyday blood-sugar wellness.",
+    num: "02",
+    title: "Botanical Selection",
+    detail:
+      "Every raw herb is inspected for aroma, cleanliness, and natural maturity before it is ever approved for blending.",
   },
   {
-    title: "Honest Ingredient Transparency",
-    description:
-      "Every formulation is built around verified herbs and seeds with clear product information and responsible guidance.",
+    num: "03",
+    title: "Traditional Preparation",
+    detail:
+      "We respect slow, classical preparation methods that preserve the integrity of whole botanicals without harsh chemical shortcuts.",
+  },
+  {
+    num: "04",
+    title: "Small-Batch Rhythm",
+    detail:
+      "Instead of warehousing massive runs for months, we prepare controlled small batches so what reaches your home is fresh and consistent.",
+  },
+  {
+    num: "05",
+    title: "Honest Quality Checks",
+    detail:
+      "Every batch undergoes visual, sensory, and weight verification—and we publish clear ingredient details so nothing is hidden behind vague labels.",
+  },
+  {
+    num: "06",
+    title: "Protective Packaging & Care",
+    detail:
+      "Sealed carefully to protect botanical potency in transit, and backed by responsive human support from dispatch to delivery.",
   },
 ];
 
-const CRAFT_STEPS = [
+const TRANSPARENCY_PILLARS = [
   {
-    step: "01",
-    title: "Thoughtful Herb Selection",
-    description:
-      "We source botanical herbs and seeds chosen for their traditional place in classical Ayurvedic routines.",
+    label: "Ingredient Honesty",
+    body: "No synthetic fillers, no artificial flavoring, and no hidden 'proprietary' smoke screens. Every verified herb in our blends is named openly.",
   },
   {
-    step: "02",
-    title: "Small-Batch Preparation",
-    description:
-      "Each batch is prepared carefully in controlled quantities to preserve freshness, aroma, and consistency.",
+    label: "Responsible Guidance",
+    body: "We never make miracle cure claims. Our formulations are crafted to support mindful everyday blood-sugar wellness alongside balanced food and movement.",
   },
   {
-    step: "03",
-    title: "Clear Product Information",
-    description:
-      "Every label and product page shares straightforward details so you know exactly what goes into your daily ritual.",
+    label: "Human Support",
+    body: "When you have a question about an order, a delivery, or what is inside a jar, you reach real people who care about your routine—not automated scripts.",
   },
-];
-
-const COMMITMENTS = [
-  "Focused on two dedicated blood-sugar wellness formulations",
-  "No exaggerated claims — honest, everyday Ayurvedic support",
-  "Responsive customer care for ordering and product enquiries",
-  "Consistent quality checks across every small batch",
 ];
 
 export function AboutPageView() {
@@ -70,7 +71,11 @@ export function AboutPageView() {
       .then((page) => {
         if (!active || !page?.content) return;
         const normalized = page.content.replace(/<[^>]+>/g, "").trim().toLowerCase();
-        if (normalized && normalized !== "about uscoming soon." && !normalized.includes("coming soon")) {
+        if (
+          normalized &&
+          normalized !== "about uscoming soon." &&
+          !normalized.includes("coming soon")
+        ) {
           setCmsPage(page);
         }
       })
@@ -82,49 +87,50 @@ export function AboutPageView() {
   }, []);
 
   return (
-    <div>
-      {/* 1. Hero */}
-      <section className="relative overflow-hidden bg-[#F8F5E9] py-14 sm:py-20 border-b border-[#DCE5D8]">
-        <MandalaWatermark className="absolute -right-28 -top-28 h-[400px] w-[400px] text-[#397A50]/10" />
-        <CornerBotanical className="absolute -left-6 bottom-0 h-40 w-40 text-[#B89242]/15" />
-        <Container className="relative grid gap-10 lg:grid-cols-12 items-center">
-          <FadeIn className="lg:col-span-6 space-y-5">
-            <nav aria-label="Breadcrumb" className="text-xs font-medium text-[#4A5D52]">
-              <ol className="flex items-center gap-2">
+    <article>
+      {/* ACT I — Text-First Editorial Manifesto Opening */}
+      <section className="bg-[#F8F5E9] pt-8 pb-16 sm:pt-12 sm:pb-24 border-b border-[#DCE5D8]">
+        <Container>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DCE5D8] pb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#397A50]">
+            <nav aria-label="Breadcrumb">
+              <ol className="flex items-center gap-2 text-[#4A5D52]">
                 <li>
                   <Link href="/" className="hover:text-[#174D32]">
                     Home
                   </Link>
                 </li>
                 <li aria-hidden="true">/</li>
-                <li className="text-[#174D32] font-semibold">About Us</li>
+                <li className="text-[#174D32]">About Us</li>
               </ol>
             </nav>
+            <span className="hidden sm:inline">KTG Veda &middot; Provenance &amp; Philosophy</span>
+          </div>
 
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#DCE5D8] bg-[#E9F1E5] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#174D32]">
-              <LeafIcon className="h-3.5 w-3.5 text-[#397A50]" />
-              <span>Our Story</span>
-            </div>
-
-            <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-[#174D32] leading-tight">
-              {cmsPage?.title || "Rooted in Ayurveda, Crafted for Everyday Balance"}
+          <div className="mt-10 sm:mt-16 max-w-5xl">
+            <h1 className="font-display text-[2.25rem] min-[375px]:text-4xl sm:text-6xl lg:text-[4.5rem] font-semibold tracking-tight text-[#174D32] leading-[1.04]">
+              {cmsPage?.title ||
+                "We refused to build another crowded shelf of empty wellness promises."}
             </h1>
+          </div>
 
+          <div className="mt-8 sm:mt-10 lg:ml-auto lg:max-w-xl">
             <p className="text-base sm:text-lg text-[#4A5D52] leading-relaxed">
-              KTG Veda brings classical Ayurvedic wisdom and carefully selected botanical ingredients into simple, dependable daily wellness rituals.
+              KTG Veda began with a quiet frustration—and a simple conviction: people navigating
+              daily blood-sugar wellness deserve honesty, patience, and formulations they can
+              understand at a glance.
             </p>
-          </FadeIn>
+          </div>
 
-          <div className="lg:col-span-6">
-            <ImageReveal>
-              <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-[#DCE5D8] ring-1 ring-[#B89242]/30 bg-[#E9F1E5] shadow-md">
+          <div className="mt-12 sm:mt-16">
+            <ImageReveal immediate>
+              <div className="relative aspect-[16/10] sm:aspect-[21/9] w-full overflow-hidden rounded-[2rem] border border-[#DCE5D8] bg-[#E9F1E5]">
                 <Image
                   src="/images/hero-ayurveda.jpg"
-                  alt="KTG Veda Ayurvedic herbs and botanical preparation"
+                  alt="KTG Veda Ayurvedic herbs and traditional botanical preparation"
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  sizes="100vw"
+                  className="object-contain p-2"
                 />
               </div>
             </ImageReveal>
@@ -132,125 +138,220 @@ export function AboutPageView() {
         </Container>
       </section>
 
-      {/* 2. Philosophy & Pillars */}
-      <section className="py-16 sm:py-20 bg-white">
+      {/* ACT II — The Beginning & The Problem (4 / 8 Sticky Reading Column) */}
+      <section className="bg-white py-20 sm:py-28">
         <Container>
-          {cmsPage?.content ? (
-            <div
-              className="prose prose-emerald max-w-3xl mx-auto text-[#4A5D52]"
-              dangerouslySetInnerHTML={{ __html: cmsPage.content }}
-            />
-          ) : (
-            <div className="space-y-12">
-              <SectionHeading
-                eyebrow="Our Philosophy"
-                title="Mindful Wellness Without Shortcuts"
-                description="At KTG Veda, we believe consistent daily wellness is built on purity, patience, and trust. Our small-batch formulations combine verified Ayurvedic herbs and seeds for thoughtful everyday support."
-                align="center"
-              />
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16 items-start">
+            <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
+                01 / Why We Started
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#174D32] leading-tight">
+                Too much noise. Too little patience.
+              </h2>
+            </div>
 
-              <div className="grid gap-6 md:grid-cols-3">
-                {PILLARS.map((pillar) => (
-                  <div
-                    key={pillar.title}
-                    className="rounded-2xl border border-[#DCE5D8] bg-[#F8F5E9]/50 p-6 space-y-3"
-                  >
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E9F1E5] text-[#174D32]">
-                      <CheckCircleIcon className="h-5 w-5" />
-                    </span>
-                    <h3 className="font-display text-xl font-semibold text-[#174D32]">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-sm text-[#4A5D52] leading-relaxed">
-                      {pillar.description}
-                    </p>
-                  </div>
-                ))}
+            <div className="lg:col-span-8 space-y-6 text-base sm:text-lg text-[#4A5D52] leading-relaxed max-w-2xl">
+              {cmsPage?.content ? (
+                <div
+                  className="prose prose-emerald max-w-none text-[#4A5D52]"
+                  dangerouslySetInnerHTML={{ __html: cmsPage.content }}
+                />
+              ) : (
+                <>
+                  <p>
+                    Anyone searching for natural blood-sugar support today quickly runs into the
+                    same wall: loud labels, exaggerated guarantees, and brands selling dozens of
+                    nearly identical bottles just to fill a catalog.
+                  </p>
+                  <p>
+                    Ayurveda was never meant to feel like that. Classical Ayurvedic practice is
+                    built on restraint, daily rhythm, and knowing every herb you put into your
+                    body.
+                  </p>
+                  <p className="text-[#174D32] font-medium">
+                    So we asked a different question: what if we stripped everything down to only
+                    what we could craft with complete care, transparency, and consistency?
+                  </p>
+                </>
+              )}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* ACT III — The Founder's Note (Immersive Deep Forest Band) */}
+      <section className="bg-[#174D32] text-white py-24 sm:py-32">
+        <Container>
+          <FadeIn className="mx-auto max-w-3xl space-y-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E9F1E5]/75">
+              02 / A Note From the Makers
+            </p>
+
+            <blockquote className="font-display text-2xl sm:text-4xl lg:text-[2.65rem] font-normal leading-[1.2] text-[#F8F5E9]">
+              &ldquo;We didn&rsquo;t want to launch twenty products and hope one worked. We
+              wanted to stand behind two formulations so completely that we could explain every
+              single seed inside the jar.&rdquo;
+            </blockquote>
+
+            <div className="space-y-5 pt-4 border-t border-white/15 text-sm sm:text-base text-[#E9F1E5]/85 leading-relaxed">
+              <p>
+                When we started KTG Veda, our goal was never speed or scale for its own sake.
+                We watched friends and family struggle to stick with complicated routines filled
+                with synthetic additives and confusing claims.
+              </p>
+              <p>
+                We chose to start small—working in measured batches, verifying every botanical
+                ingredient, and speaking honestly about what Ayurveda is: a calm, consistent
+                companion to mindful meals, movement, and everyday care.
+              </p>
+              <p className="pt-2 font-display text-lg text-[#F8F5E9]">
+                &mdash; The KTG Veda Team
+              </p>
+            </div>
+          </FadeIn>
+        </Container>
+      </section>
+
+      {/* ACT IV — Depth Over Volume (5 / 7 Typographic Anchor) */}
+      <section className="bg-[#F8F5E9] py-20 sm:py-28 border-b border-[#DCE5D8]">
+        <Container>
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14 items-center">
+            <div className="lg:col-span-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
+                03 / Why Only Two Products
+              </p>
+              <p className="mt-4 font-display text-7xl sm:text-8xl lg:text-9xl font-semibold text-[#174D32] leading-none">
+                02
+              </p>
+              <p className="mt-3 font-display text-xl sm:text-2xl text-[#174D32]">
+                Signature formulations. Nothing more.
+              </p>
+            </div>
+
+            <div className="lg:col-span-7 border-t border-[#DCE5D8] pt-8 lg:border-t-0 lg:border-l lg:pl-12 lg:pt-0 space-y-5">
+              <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#174D32] leading-snug">
+                Depth over volume is how trust is earned.
+              </h2>
+              <p className="text-base text-[#4A5D52] leading-relaxed">
+                Maintaining a catalog of fifty products splits attention, compromises freshness,
+                and forces marketing teams to invent differences that do not exist.
+              </p>
+              <p className="text-base text-[#4A5D52] leading-relaxed">
+                By dedicating KTG Veda exclusively to two complementary blood-sugar wellness
+                formulations, every ounce of sourcing rigor, batch care, and customer support
+                goes directly into what you actually take every morning and evening.
+              </p>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* ACT V — Craftsmanship Journey (4 / 8 Sticky Image + 6-Stage Ledger) */}
+      <section className="bg-white py-20 sm:py-28">
+        <Container>
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
+            <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+              <div className="space-y-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
+                  04 / From Seed to Jar
+                </p>
+                <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#174D32] leading-tight">
+                  How care becomes a finished blend.
+                </h2>
+              </div>
+
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] border border-[#DCE5D8] bg-[#E9F1E5]">
+                <Image
+                  src="/images/hero-ayurveda.jpg"
+                  alt="Small-batch Ayurvedic formulation craft at KTG Veda"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 32vw"
+                  className="object-contain p-2"
+                />
               </div>
             </div>
-          )}
-        </Container>
-      </section>
 
-      {/* 3. How We Craft Every Blend */}
-      <section className="relative overflow-hidden py-16 sm:py-20 bg-[#F8F5E9] border-y border-[#DCE5D8]">
-        <MandalaWatermark className="absolute -left-28 top-1/2 -translate-y-1/2 h-[360px] w-[360px] text-[#B89242]/12" />
-        <Container className="relative">
-          <SectionHeading
-            eyebrow="Our Process"
-            title="How We Craft Every Blend"
-            description="From selecting traditional botanicals to delivering to your doorstep, every step prioritizes consistency."
-            align="center"
-          />
-          <AyurvedicDivider className="mt-4" />
-
-          <StaggerGrid className="mt-10 grid gap-6 md:grid-cols-3">
-            {CRAFT_STEPS.map((item) => (
-              <StaggerItem key={item.step}>
-                <div className="h-full rounded-2xl border border-[#DCE5D8] bg-white p-7 space-y-3 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-                  <span className="inline-block font-display text-3xl font-semibold text-[#397A50]">
-                    {item.step}
-                  </span>
-                  <h3 className="font-display text-xl font-semibold text-[#174D32]">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-[#4A5D52] leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerGrid>
-        </Container>
-      </section>
-
-      {/* 4. Focused Range & Commitments */}
-      <section className="py-16 sm:py-20 bg-white">
-        <Container className="grid gap-10 lg:grid-cols-12 items-center">
-          <div className="lg:col-span-6 space-y-5">
-            <SectionHeading
-              eyebrow="Why Two Formulations"
-              title="Depth Over Volume"
-              description="Instead of offering dozens of generic products, KTG Veda concentrates all our attention on two specialized blends designed around daily blood-sugar wellness."
-              align="left"
-            />
-            <ul className="space-y-3 pt-2">
-              {COMMITMENTS.map((point) => (
-                <li key={point} className="flex items-start gap-3 text-sm text-[#4A5D52]">
-                  <CheckCircleIcon className="h-5 w-5 text-[#397A50] shrink-0 mt-0.5" />
-                  <span>{point}</span>
-                </li>
+            <div className="lg:col-span-8 border-t border-b border-[#DCE5D8] divide-y divide-[#DCE5D8]">
+              {CRAFT_STAGES.map((stage) => (
+                <FadeIn key={stage.num}>
+                  <div className="py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+                    <span className="sm:col-span-2 font-display text-2xl font-semibold text-[#397A50]">
+                      {stage.num}
+                    </span>
+                    <div className="sm:col-span-10 space-y-2">
+                      <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#174D32]">
+                        {stage.title}
+                      </h3>
+                      <p className="text-sm sm:text-base text-[#4A5D52] leading-relaxed">
+                        {stage.detail}
+                      </p>
+                    </div>
+                  </div>
+                </FadeIn>
               ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-6 rounded-3xl border border-[#DCE5D8] bg-[#174D32] p-8 sm:p-10 text-white space-y-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E9F1E5]">
-              Experience KTG Veda
-            </p>
-            <h2 className="font-display text-3xl font-semibold leading-snug">
-              Ready to Explore Our Two Signature Formulations?
-            </h2>
-            <p className="text-sm text-[#E9F1E5]/85 leading-relaxed">
-              Visit our shop to review verified ingredient profiles, pricing, and product details, or reach out to our team with any questions.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 pt-2">
-              <Button href="/shop" variant="secondary" size="lg">
-                Explore Our Products
-                <ArrowRightIcon className="h-4 w-4" />
-              </Button>
-              <Button
-                href="/contact"
-                variant="outline"
-                size="lg"
-                className="border-white/40 text-white hover:bg-white/10"
-              >
-                Contact Us
-              </Button>
             </div>
           </div>
         </Container>
       </section>
-    </div>
+
+      {/* ACT VI — Open Transparency Ledger (Zero Cards, Zero Checkmarks) */}
+      <section className="bg-[#E9F1E5]/45 py-20 sm:py-24 border-y border-[#DCE5D8]">
+        <Container>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
+            05 / Our Unspoken Standard
+          </p>
+
+          <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-12">
+            {TRANSPARENCY_PILLARS.map((item) => (
+              <div key={item.label} className="border-t border-[#174D32]/25 pt-5 space-y-3">
+                <h2 className="font-display text-2xl font-semibold text-[#174D32]">
+                  {item.label}
+                </h2>
+                <p className="text-sm sm:text-base text-[#4A5D52] leading-relaxed">
+                  {item.body}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* ACT VII — Quiet Editorial Closing & Invitation (No Sales Box) */}
+      <section className="bg-[#F8F5E9] py-24 sm:py-32">
+        <Container>
+          <div className="mx-auto max-w-3xl text-center space-y-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
+              An Invitation
+            </p>
+            <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#174D32] leading-[1.12]">
+              Wellness is built in the quiet decision to care for yourself—morning after
+              morning.
+            </h2>
+            <p className="text-base text-[#4A5D52] leading-relaxed max-w-xl mx-auto">
+              Whenever you are ready, explore our two formulations in full detail or write to
+              our team with any question on your mind.
+            </p>
+
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-6">
+              <Link
+                href="/shop"
+                className="inline-flex items-center gap-2 rounded-full bg-[#174D32] px-8 py-3.5 text-sm font-semibold text-white hover:bg-[#113B26] transition min-h-12"
+              >
+                Explore Both Formulations
+                <ArrowRightIcon className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#174D32] underline decoration-[#397A50]/50 underline-offset-8 hover:decoration-[#174D32] transition-colors min-h-11 px-2"
+              >
+                Write to Our Team
+                <ArrowRightIcon className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+        </Container>
+      </section>
+    </article>
   );
 }

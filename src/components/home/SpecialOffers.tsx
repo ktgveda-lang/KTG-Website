@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Api } from "@/lib/api";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Button } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 
 interface OfferCoupon {
@@ -46,16 +45,18 @@ export default function SpecialOffers() {
   if (!offers.length) return null;
 
   return (
-    <section className="py-16 sm:py-20 bg-[#E9F1E5]/60">
+    <section className="bg-[#F8F5E9] py-12 sm:py-16 border-b border-[#DCE5D8]">
       <Container>
-        <SectionHeading
-          eyebrow="Promotions"
-          title="Special Offers"
-          description="Current seasonal offers configured in our store."
-          align="center"
-        />
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-6 border-b border-[#DCE5D8]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
+            07 / Seasonal Privileges
+          </p>
+          <p className="text-xs text-[#4A5D52]">
+            Active store offers configured directly from KTG Veda
+          </p>
+        </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
+        <div className="divide-y divide-[#DCE5D8]">
           {offers.map((offer) => {
             const valueLabel =
               offer.discountType === "percentage"
@@ -65,32 +66,40 @@ export default function SpecialOffers() {
             return (
               <div
                 key={offer._id}
-                className="flex flex-col justify-between rounded-2xl border border-[#DCE5D8] bg-white p-6 shadow-xs"
+                className="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-center"
               >
-                <div>
-                  <div className="inline-flex items-center rounded-full bg-[#E9F1E5] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#174D32]">
+                <div className="md:col-span-3">
+                  <span className="font-display text-2xl sm:text-3xl font-semibold text-[#174D32]">
                     {valueLabel}
+                  </span>
+                </div>
+
+                <div className="md:col-span-6 space-y-1">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="inline-block border border-[#174D32]/30 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#174D32]">
+                      Code: {offer.code}
+                    </span>
+                    {typeof offer.minOrderAmount === "number" && offer.minOrderAmount > 0 && (
+                      <span className="text-xs text-[#4A5D52]">
+                        Min. order ₹{offer.minOrderAmount.toLocaleString("en-IN")}
+                      </span>
+                    )}
                   </div>
-                  <h3 className="mt-4 font-display text-xl font-semibold text-[#174D32]">
-                    Code: <span className="tracking-wider">{offer.code}</span>
-                  </h3>
                   {offer.description && (
-                    <p className="mt-2 text-sm text-[#4A5D52] leading-relaxed">
+                    <p className="text-sm text-[#4A5D52] leading-relaxed">
                       {offer.description}
-                    </p>
-                  )}
-                  {typeof offer.minOrderAmount === "number" && offer.minOrderAmount > 0 && (
-                    <p className="mt-2 text-xs text-[#4A5D52]">
-                      Applicable on orders of ₹{offer.minOrderAmount.toLocaleString("en-IN")} or more.
                     </p>
                   )}
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-[#DCE5D8]">
-                  <Button href="/shop" variant="outline" size="sm" className="w-full">
-                    Explore Products
+                <div className="md:col-span-3 md:text-right">
+                  <Link
+                    href="/shop"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#174D32] underline decoration-[#397A50]/50 underline-offset-6 hover:decoration-[#174D32] transition-colors min-h-11"
+                  >
+                    Apply at Shop
                     <ArrowRightIcon className="h-3.5 w-3.5" />
-                  </Button>
+                  </Link>
                 </div>
               </div>
             );

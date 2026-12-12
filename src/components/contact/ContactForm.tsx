@@ -82,7 +82,7 @@ export function ContactForm() {
       const res = await submitContactEnquiry(parsed.data);
       setSuccess(
         res?.message ||
-          "Thank you for contacting KTG Veda. Our team will respond shortly.",
+          "Thank you for writing to KTG Veda. A team member will reply within 24 business hours.",
       );
       setName("");
       setEmail("");
@@ -100,27 +100,36 @@ export function ContactForm() {
   }
 
   const inputClass = (hasError?: boolean) =>
-    `mt-2 w-full rounded-xl border bg-[#F8F5E9]/55 px-4 py-3 text-base text-[#15241C] placeholder:text-[#4A5D52]/65 outline-none transition focus:bg-white focus:border-[#397A50] min-h-12 ${
-      hasError ? "border-red-400" : "border-[#DCE5D8]"
+    `mt-1.5 w-full border-b bg-transparent px-1 py-3 text-base text-[#15241C] placeholder:text-[#4A5D52]/55 outline-none transition focus:border-[#174D32] min-h-12 ${
+      hasError ? "border-red-500" : "border-[#DCE5D8]"
     }`;
 
   return (
-    <div className="rounded-3xl border border-[#DCE5D8] bg-white p-6 sm:p-8 lg:p-10 shadow-sm">
-      <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#174D32]">
-        Send Us a Message
-      </h2>
-      <p className="mt-2 text-base text-[#4A5D52] leading-relaxed">
-        Share your question or feedback and our Ayurvedic wellness team will get back to you.
-      </p>
+    <div className="space-y-8">
+      <div className="border-b border-[#DCE5D8] pb-5">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
+          Direct Note
+        </p>
+        <h2 className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#174D32]">
+          Write to Our Team
+        </h2>
+        <p className="mt-2 text-sm sm:text-base text-[#4A5D52] leading-relaxed">
+          Whether you need help choosing a formulation, checking an order, or asking about
+          ingredients, a real person reads every note.
+        </p>
+      </div>
 
-      <div className="mt-7 space-y-5">
+      <div className="space-y-5">
         <FormError message={error} />
         <FormSuccessMessage message={success} />
 
-        <form onSubmit={handleSubmit} noValidate className="space-y-5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <form onSubmit={handleSubmit} noValidate className="space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
-              <label htmlFor="name" className="block text-base font-medium text-[#15241C]">
+              <label
+                htmlFor="name"
+                className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#397A50]"
+              >
                 Full Name *
               </label>
               <input
@@ -130,17 +139,20 @@ export function ContactForm() {
                 autoComplete="name"
                 value={name}
                 onChange={(e) => setName(filterNameInput(e.target.value))}
-                placeholder="e.g. Rajesh Sharma"
+                placeholder="Rajesh Sharma"
                 aria-invalid={Boolean(fieldErrors.name)}
                 className={inputClass(Boolean(fieldErrors.name))}
               />
               {fieldErrors.name && (
-                <p className="mt-1.5 text-sm text-red-600">{fieldErrors.name}</p>
+                <p className="mt-1.5 text-xs text-red-600">{fieldErrors.name}</p>
               )}
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-base font-medium text-[#15241C]">
+              <label
+                htmlFor="email"
+                className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#397A50]"
+              >
                 Email Address *
               </label>
               <input
@@ -150,19 +162,22 @@ export function ContactForm() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="e.g. rajesh@example.in"
+                placeholder="rajesh@example.in"
                 aria-invalid={Boolean(fieldErrors.email)}
                 className={inputClass(Boolean(fieldErrors.email))}
               />
               {fieldErrors.email && (
-                <p className="mt-1.5 text-sm text-red-600">{fieldErrors.email}</p>
+                <p className="mt-1.5 text-xs text-red-600">{fieldErrors.email}</p>
               )}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
-              <label htmlFor="phone" className="block text-base font-medium text-[#15241C]">
+              <label
+                htmlFor="phone"
+                className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#397A50]"
+              >
                 Mobile Number *
               </label>
               <input
@@ -178,13 +193,16 @@ export function ContactForm() {
                 className={inputClass(Boolean(fieldErrors.phone))}
               />
               {fieldErrors.phone && (
-                <p className="mt-1.5 text-sm text-red-600">{fieldErrors.phone}</p>
+                <p className="mt-1.5 text-xs text-red-600">{fieldErrors.phone}</p>
               )}
             </div>
 
             <div>
-              <label htmlFor="enquiryType" className="block text-base font-medium text-[#15241C]">
-                Enquiry Type
+              <label
+                htmlFor="enquiryType"
+                className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#397A50]"
+              >
+                Topic
               </label>
               <select
                 id="enquiryType"
@@ -202,7 +220,10 @@ export function ContactForm() {
           </div>
 
           <div>
-            <label htmlFor="subject" className="block text-base font-medium text-[#15241C]">
+            <label
+              htmlFor="subject"
+              className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#397A50]"
+            >
               Subject *
             </label>
             <input
@@ -211,42 +232,51 @@ export function ContactForm() {
               type="text"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              placeholder="e.g. Enquiry about Jamun Beej Churna"
+              placeholder="Question about Jamun Beej Churna or my order"
               aria-invalid={Boolean(fieldErrors.subject)}
               className={inputClass(Boolean(fieldErrors.subject))}
             />
             {fieldErrors.subject && (
-              <p className="mt-1.5 text-sm text-red-600">{fieldErrors.subject}</p>
+              <p className="mt-1.5 text-xs text-red-600">{fieldErrors.subject}</p>
             )}
           </div>
 
           <div>
-            <label htmlFor="message" className="block text-base font-medium text-[#15241C]">
-              Message *
+            <label
+              htmlFor="message"
+              className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#397A50]"
+            >
+              Your Message *
             </label>
             <textarea
               id="message"
-              rows={5}
+              rows={4}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Write your query about Ayurvedic churna, dosage, or order..."
+              placeholder="Share what you would like help with..."
               aria-invalid={Boolean(fieldErrors.message)}
-              className={`mt-2 w-full rounded-xl border bg-[#F8F5E9]/55 px-4 py-3 text-base text-[#15241C] placeholder:text-[#4A5D52]/65 outline-none transition focus:bg-white focus:border-[#397A50] ${
-                fieldErrors.message ? "border-red-400" : "border-[#DCE5D8]"
+              className={`mt-1.5 w-full border-b bg-transparent px-1 py-3 text-base text-[#15241C] placeholder:text-[#4A5D52]/55 outline-none transition focus:border-[#174D32] ${
+                fieldErrors.message ? "border-red-500" : "border-[#DCE5D8]"
               }`}
             />
             {fieldErrors.message && (
-              <p className="mt-1.5 text-sm text-red-600">{fieldErrors.message}</p>
+              <p className="mt-1.5 text-xs text-red-600">{fieldErrors.message}</p>
             )}
           </div>
 
-          <AuthButton
-            loading={submitting}
-            loadingText="Sending message..."
-            className="text-base py-3.5 min-h-12"
-          >
-            Send Message
-          </AuthButton>
+          <div className="pt-2 space-y-3">
+            <AuthButton
+              loading={submitting}
+              loadingText="Sending your note..."
+              className="text-base py-3.5 min-h-12"
+            >
+              Send Message
+            </AuthButton>
+            <p className="text-xs text-[#4A5D52]">
+              What happens next: Your message goes straight to our wellness support desk. We
+              typically respond within 24 business hours.
+            </p>
+          </div>
         </form>
       </div>
     </div>

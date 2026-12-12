@@ -83,7 +83,7 @@ export function CartView() {
                         alt={item.name}
                         fill
                         sizes="128px"
-                        className="object-cover"
+                        className="object-contain p-1"
                       />
                     </Link>
 

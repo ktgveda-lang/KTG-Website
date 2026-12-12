@@ -641,7 +641,7 @@ export function CheckoutView() {
                           alt={item.name}
                           fill
                           sizes="56px"
-                          className="object-cover"
+                          className="object-contain p-1"
                         />
                       </div>
                       <div className="flex-1 min-w-0">
@@ -656,19 +656,19 @@ export function CheckoutView() {
                 </div>
 
                 {/* Coupon */}
-                <div className="flex gap-2 pt-2 border-t border-[#DCE5D8]">
+                <div className="flex flex-col min-[360px]:flex-row gap-2 pt-2 border-t border-[#DCE5D8]">
                   <input
                     type="text"
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value)}
                     placeholder="Coupon code"
                     aria-label="Coupon code"
-                    className="flex-1 rounded-full border border-[#DCE5D8] bg-white px-4 py-2 text-sm outline-none focus:border-[#397A50]"
+                    className="flex-1 rounded-full border border-[#DCE5D8] bg-white px-4 py-2.5 text-base sm:text-sm min-h-11 outline-none focus:border-[#397A50]"
                   />
                   <button
                     type="button"
                     onClick={handleApplyCoupon}
-                    className="rounded-full border border-[#174D32] px-4 py-2 text-xs font-semibold text-[#174D32] hover:bg-[#174D32] hover:text-white transition cursor-pointer"
+                    className="rounded-full border border-[#174D32] px-5 py-2.5 text-xs font-semibold text-[#174D32] hover:bg-[#174D32] hover:text-white transition min-h-11 cursor-pointer"
                   >
                     Apply
                   </button>

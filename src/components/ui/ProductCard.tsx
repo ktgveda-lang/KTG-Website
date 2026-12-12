@@ -42,14 +42,14 @@ export function ProductCard({
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#DCE5D8] bg-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
       <Link
         href={productUrl}
-        className="relative block aspect-[4/3] w-full overflow-hidden bg-[#F8F5E9]"
+        className="relative block aspect-square w-full overflow-hidden bg-[#F8F5E9]"
       >
         <Image
           src={image}
           alt={name}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 40vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
         />
         {hasDiscount && discountPercent > 0 && (
           <span className="absolute top-3 left-3 rounded-full bg-[#174D32] px-3 py-1 text-xs font-semibold text-white shadow-xs">
@@ -92,7 +92,7 @@ export function ProductCard({
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col min-[375px]:flex-row flex-wrap items-stretch min-[375px]:items-center gap-3">
             <Button href={productUrl} variant="outline" size="sm" className="flex-1">
               View Details
             </Button>

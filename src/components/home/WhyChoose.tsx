@@ -1,66 +1,81 @@
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { CheckCircleIcon } from "@/components/ui/Icons";
-import { StaggerGrid, StaggerItem } from "@/components/ui/Motion";
-import { AyurvedicDivider, CornerBotanical } from "@/components/ui/BotanicalDecor";
+import { FadeIn } from "@/components/ui/Motion";
 
-interface CardProps {
+interface Principle {
+  num: string;
   title: string;
   description: string;
 }
 
-function TrustCard({ title, description }: CardProps) {
-  return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-[#DCE5D8] bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-sm">
-      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E9F1E5] text-[#174D32]">
-        <CheckCircleIcon className="h-5 w-5" />
-      </span>
-      <div>
-        <h3 className="font-display text-lg font-semibold text-[#174D32]">{title}</h3>
-        <p className="mt-1.5 text-sm text-[#4A5D52] leading-relaxed">{description}</p>
-      </div>
-    </div>
-  );
-}
+const PRINCIPLES: Principle[] = [
+  {
+    num: "01",
+    title: "Inspired by Traditional Ayurveda",
+    description:
+      "Rooted in time-tested botanical wisdom adapted for modern everyday wellness.",
+  },
+  {
+    num: "02",
+    title: "Quality-Focused Products",
+    description:
+      "Crafted with carefully selected herbs and consistent small-batch quality checks.",
+  },
+  {
+    num: "03",
+    title: "Everyday Wellness Approach",
+    description:
+      "Simple daily formulations designed to integrate seamlessly into your routine.",
+  },
+  {
+    num: "04",
+    title: "Customer-Centric Experience",
+    description:
+      "Transparent sourcing, reliable delivery, and attentive customer support.",
+  },
+];
 
 export default function WhyChoose() {
-  const cards: CardProps[] = [
-    {
-      title: "Inspired by Traditional Ayurveda",
-      description: "Rooted in time-tested botanical wisdom adapted for modern everyday wellness.",
-    },
-    {
-      title: "Quality-Focused Products",
-      description: "Crafted with carefully selected herbs and consistent small-batch quality checks.",
-    },
-    {
-      title: "Everyday Wellness Approach",
-      description: "Simple daily formulations designed to integrate seamlessly into your routine.",
-    },
-    {
-      title: "Customer-Centric Experience",
-      description: "Transparent sourcing, reliable delivery, and attentive customer support.",
-    },
-  ];
-
   return (
-    <section className="relative overflow-hidden py-16 sm:py-20 bg-[#F8F5E9]">
-      <CornerBotanical className="absolute -right-6 top-6 h-40 w-40 rotate-90 text-[#397A50]/12" />
-      <Container className="relative">
-        <SectionHeading
-          eyebrow="Why Choose KTG Veda"
-          title="Our Promise of Pure Wellness"
-          description="Honest Ayurvedic formulations crafted with care, clarity, and consistency."
-          align="center"
-        />
-        <AyurvedicDivider className="mt-4" />
-        <StaggerGrid className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {cards.map((c) => (
-            <StaggerItem key={c.title}>
-              <TrustCard {...c} />
-            </StaggerItem>
-          ))}
-        </StaggerGrid>
+    <section className="relative bg-[#174D32] py-20 sm:py-28 text-white">
+      <Container>
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left Sticky Editorial Statement */}
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28 space-y-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E9F1E5]/80">
+                03 / Why Choose KTG Veda
+              </p>
+              <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08] text-white">
+                Our Promise of Pure Wellness.
+              </h2>
+              <p className="max-w-md text-sm sm:text-base text-[#E9F1E5]/80 leading-relaxed">
+                Honest Ayurvedic formulations crafted with care, clarity, and consistency—without
+                excessive claims or unnecessary complexity.
+              </p>
+            </div>
+          </div>
+
+          {/* Right Borderless Numbered Ledger */}
+          <div className="lg:col-span-7 border-t border-white/15 divide-y divide-white/15">
+            {PRINCIPLES.map((item, idx) => (
+              <FadeIn key={item.num} delay={idx * 0.06}>
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6 py-7 sm:py-9 items-baseline">
+                  <span className="sm:col-span-2 font-display text-2xl sm:text-3xl font-semibold text-[#E9F1E5]/60">
+                    {item.num}
+                  </span>
+                  <div className="sm:col-span-10 space-y-2">
+                    <h3 className="font-display text-xl sm:text-2xl font-semibold text-white">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm sm:text-base text-[#E9F1E5]/80 leading-relaxed max-w-xl">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
       </Container>
     </section>
   );
