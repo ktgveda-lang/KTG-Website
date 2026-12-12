@@ -9,9 +9,12 @@ import {
   type ProductDetail,
 } from "@/lib/products";
 import { Container } from "@/components/ui/Container";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { StarIcon } from "@/components/ui/Icons";
 import { ProductGalleryStage } from "./ProductGalleryStage";
 import { ProductPurchaseBox } from "./ProductPurchaseBox";
+import { ProductSpecificationsList } from "./ProductSpecificationsList";
 import { ProductReviewsList } from "./ProductReviewsList";
 import { TwoProductRoutine } from "./TwoProductRoutine";
 import { AyurvedicDisclaimer } from "./AyurvedicDisclaimer";
@@ -48,23 +51,14 @@ export function ProductDetailOne({ product, relatedProduct }: Props) {
       {/* A. Asymmetric 7 / 5 Sticky-Info Editorial Hero */}
       <section className="bg-[#F8F5E9] pt-8 pb-16 sm:pt-12 sm:pb-24 border-b border-[#DCE5D8]">
         <Container>
-          <nav aria-label="Breadcrumb" className="mb-8 text-xs font-medium text-[#4A5D52]">
-            <ol className="flex flex-wrap items-center gap-2">
-              <li>
-                <Link href="/" className="hover:text-[#174D32]">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li>
-                <Link href="/shop" className="hover:text-[#174D32]">
-                  Shop
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li className="text-[#174D32] font-semibold">{product.name}</li>
-            </ol>
-          </nav>
+          <Breadcrumb
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Shop", href: "/shop" },
+              { label: product.name },
+            ]}
+            className="mb-8"
+          />
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14 items-start">
             {/* Left 7-Col Scroll-Paced Gallery Stage */}
@@ -81,9 +75,9 @@ export function ProductDetailOne({ product, relatedProduct }: Props) {
             {/* Right 5-Col Sticky Purchase & Editorial Column */}
             <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
               <div className="space-y-3 border-b border-[#DCE5D8] pb-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#397A50]">
-                  {product.productType || "Signature Formulation 01"}
-                </p>
+                <SectionEyebrow>
+                  {product.productType || "Signature Formulation"}
+                </SectionEyebrow>
 
                 <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-[#174D32] leading-[1.08]">
                   {product.name}
@@ -253,8 +247,8 @@ export function ProductDetailOne({ product, relatedProduct }: Props) {
                       <h3 className="font-display text-2xl font-semibold text-[#174D32]">
                         {activeHerb.title}
                       </h3>
-                      <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#397A50]">
-                        0{activeHerbIdx + 1} / 0{ingredients.length}
+                      <span className="text-sm font-semibold uppercase tracking-[0.14em] text-[#397A50]">
+                        Botanical Highlight
                       </span>
                     </div>
                     {activeHerb.text && (
@@ -280,20 +274,15 @@ export function ProductDetailOne({ product, relatedProduct }: Props) {
                         selected ? "bg-[#F8F5E9]" : "bg-white hover:bg-[#F8F5E9]/50"
                       }`}
                     >
-                      <div className="flex items-baseline gap-4">
-                        <span className="font-display text-sm font-semibold text-[#397A50] shrink-0">
-                          0{idx + 1}
+                      <div>
+                        <span className="block font-display text-xl sm:text-2xl font-semibold text-[#174D32]">
+                          {card.title}
                         </span>
-                        <div>
-                          <span className="block font-display text-xl sm:text-2xl font-semibold text-[#174D32]">
-                            {card.title}
+                        {card.text && (
+                          <span className="mt-1 block text-xs sm:text-sm text-[#4A5D52] leading-relaxed">
+                            {card.text}
                           </span>
-                          {card.text && (
-                            <span className="mt-1 block text-xs sm:text-sm text-[#4A5D52] leading-relaxed">
-                              {card.text}
-                            </span>
-                          )}
-                        </div>
+                        )}
                       </div>
                       <span
                         aria-hidden="true"
@@ -333,8 +322,8 @@ export function ProductDetailOne({ product, relatedProduct }: Props) {
                       key={`${step}-${idx}`}
                       className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline"
                     >
-                      <span className="sm:col-span-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#397A50]">
-                        0{idx + 1} &middot; {RITUAL_PHASES[idx] || "Daily Step"}
+                      <span className="sm:col-span-4 text-sm font-semibold uppercase tracking-[0.14em] text-[#397A50]">
+                        {RITUAL_PHASES[idx] || "Daily Step"}
                       </span>
                       <p className="sm:col-span-8 text-sm sm:text-base text-[#15241C] leading-relaxed">
                         {step}
@@ -346,27 +335,12 @@ export function ProductDetailOne({ product, relatedProduct }: Props) {
             )}
 
             {specs.length > 0 && (
-              <div className="lg:col-span-5 space-y-6">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
-                    Technical Sheet
-                  </p>
-                  <h2 className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#174D32]">
-                    Specifications
-                  </h2>
-                </div>
-
-                <dl className="border-t border-b border-[#DCE5D8] divide-y divide-[#DCE5D8]">
-                  {specs.map((spec) => (
-                    <div
-                      key={spec.label}
-                      className="py-4 flex items-center justify-between gap-4 text-sm"
-                    >
-                      <dt className="text-[#4A5D52]">{spec.label}</dt>
-                      <dd className="font-semibold text-[#174D32] text-right">{spec.value}</dd>
-                    </div>
-                  ))}
-                </dl>
+              <div className="lg:col-span-5">
+                <ProductSpecificationsList
+                  specs={specs}
+                  eyebrow="Technical Sheet"
+                  title="Specifications"
+                />
               </div>
             )}
           </Container>

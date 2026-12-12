@@ -14,9 +14,9 @@ export function HeroSection() {
 
       <Container className="relative">
         {/* Editorial Dateline Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCE5D8] pb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#397A50]">
-          <span>01 / Pure Ayurvedic Formulations</span>
-          <span className="hidden sm:inline text-[#4A5D52]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCE5D8] pb-4 text-sm font-semibold uppercase tracking-[0.16em] text-[#397A50]">
+          <span>Pure Ayurvedic Formulations</span>
+          <span className="hidden sm:inline text-[#4A5D52] font-medium">
             Two Signature Blends &middot; Small-Batch Botanicals
           </span>
         </div>
@@ -102,9 +102,9 @@ export function HeroSection() {
               </ImageReveal>
 
               {/* Grounded editorial figure caption */}
-              <div className="relative mt-4 flex items-center justify-between gap-4 px-1 text-xs text-[#4A5D52]">
-                <span className="font-semibold uppercase tracking-[0.14em] text-[#174D32]">
-                  Fig. 01 &mdash; Holistic Purity
+              <div className="relative mt-4 flex items-center justify-between gap-4 px-1 text-sm text-[#4A5D52]">
+                <span className="font-semibold uppercase tracking-[0.12em] text-[#174D32]">
+                  Holistic Purity
                 </span>
                 <span className="text-right">Honest herbs, traditional preparation</span>
               </div>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ArrowRightIcon } from "@/components/ui/Icons";
@@ -17,9 +18,7 @@ export default function About() {
       <Container>
         {/* Top Magazine Pull-Quote Spanning 10 Columns */}
         <FadeIn className="max-w-4xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
-            04 / The Science &amp; Philosophy
-          </p>
+          <SectionEyebrow>The Science &amp; Philosophy</SectionEyebrow>
           <blockquote className="mt-4 font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-tight text-[#174D32] leading-[1.1]">
             &ldquo;True everyday well-being grows from quiet, consistent rituals—never rushed,
             never artificial.&rdquo;
@@ -35,16 +34,13 @@ export default function About() {
               for modern daily routines—focused on integrity, transparency, and calm consistency.
             </p>
 
-            <ol className="border-t border-[#DCE5D8] divide-y divide-[#DCE5D8]">
-              {AYURVEDA_PRINCIPLES.map((item, idx) => (
-                <li key={item} className="py-3.5 flex items-baseline gap-4 text-sm text-[#15241C]">
-                  <span className="font-display text-xs font-semibold text-[#397A50] shrink-0">
-                    0{idx + 1}
-                  </span>
-                  <span className="leading-relaxed text-[#4A5D52]">{item}</span>
+            <ul className="border-t border-[#DCE5D8] divide-y divide-[#DCE5D8]">
+              {AYURVEDA_PRINCIPLES.map((item) => (
+                <li key={item} className="py-3.5 text-sm sm:text-base leading-relaxed text-[#4A5D52]">
+                  {item}
                 </li>
               ))}
-            </ol>
+            </ul>
 
             <div className="pt-2">
               <Button href="/about" variant="primary" size="lg">
@@ -58,7 +54,7 @@ export default function About() {
           <div className="lg:col-span-6 lg:col-start-7">
             <div className="relative">
               <ImageReveal>
-                <div className="group relative aspect-[3/2] w-full overflow-hidden rounded-[2rem] border border-[#DCE5D8] bg-[#F8F5E9]">
+                <div className="group relative aspect-[16/9] w-full overflow-hidden rounded-[2rem] border border-[#DCE5D8] bg-[#F8F5E9]">
                   <Image
                     src="/images/hero-ayurveda.jpg"
                     alt="Classical Ayurvedic herbs and botanical formulations by KTG Veda"

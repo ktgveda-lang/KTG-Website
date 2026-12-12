@@ -20,7 +20,7 @@ export function SectionHeading({
   return (
     <FadeIn className={`max-w-2xl ${alignment} ${className}`}>
       {eyebrow && (
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
+        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#397A50]">
           {eyebrow}
         </p>
       )}

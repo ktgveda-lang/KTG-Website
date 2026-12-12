@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { Container } from "@/components/ui/Container";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import {
   ArrowRightIcon,
   FacebookIcon,
@@ -40,19 +42,11 @@ export default function ContactPage() {
       {/* A. Warm Editorial Opening */}
       <section className="bg-[#F8F5E9] pt-8 pb-12 sm:pt-12 sm:pb-16 border-b border-[#DCE5D8]">
         <Container>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DCE5D8] pb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#397A50]">
-            <nav aria-label="Breadcrumb">
-              <ol className="flex items-center gap-2 text-[#4A5D52]">
-                <li>
-                  <Link href="/" className="hover:text-[#174D32]">
-                    Home
-                  </Link>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li className="text-[#174D32]">Contact</li>
-              </ol>
-            </nav>
-            <span className="hidden sm:inline">Personal Concierge &middot; Reply in ~24 hrs</span>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DCE5D8] pb-4">
+            <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Contact" }]} />
+            <span className="hidden sm:inline text-sm font-semibold uppercase tracking-[0.16em] text-[#397A50]">
+              Personal Concierge &middot; Reply in ~24 hrs
+            </span>
           </div>
 
           <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
@@ -105,9 +99,7 @@ export default function ContactPage() {
             {/* Single Hairline-Divided Editorial Directory (Second on mobile, Left 5 Cols on desktop) */}
             <aside className="order-2 lg:order-1 lg:col-span-5 lg:sticky lg:top-28 space-y-8">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
-                  Direct Channels
-                </p>
+                <SectionEyebrow>Direct Channels</SectionEyebrow>
                 <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#174D32]">
                   Reach KTG Veda
                 </h2>

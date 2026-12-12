@@ -8,6 +8,9 @@ import { Api } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 import { getProductPricing, isProductAvailable, type ProductDetail } from "@/lib/products";
 import { Container } from "@/components/ui/Container";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { TwoProductComparison } from "@/components/shop/TwoProductComparison";
 import { Button } from "@/components/ui/Button";
 import { ProductGridSkeleton } from "@/components/ui/Skeleton";
 import { ArrowRightIcon, StarIcon } from "@/components/ui/Icons";
@@ -41,7 +44,6 @@ export function ShopView() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
-  const [mobileCompareIdx, setMobileCompareIdx] = useState(0);
   const [toast, setToast] = useState<{ type: "error" | "success"; message: string } | null>(null);
 
   useEffect(() => {
@@ -113,19 +115,11 @@ export function ShopView() {
       {/* A. Editorial Showroom Opening */}
       <section className="bg-[#F8F5E9] pt-8 pb-12 sm:pt-12 sm:pb-16 border-b border-[#DCE5D8]">
         <Container>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DCE5D8] pb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#397A50]">
-            <nav aria-label="Breadcrumb">
-              <ol className="flex items-center gap-2 text-[#4A5D52]">
-                <li>
-                  <Link href="/" className="hover:text-[#174D32]">
-                    Home
-                  </Link>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li className="text-[#174D32]">Shop</li>
-              </ol>
-            </nav>
-            <span className="hidden sm:inline">Two Signature Formulations</span>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DCE5D8] pb-4">
+            <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Shop" }]} />
+            <span className="hidden sm:inline text-sm font-semibold uppercase tracking-[0.16em] text-[#397A50]">
+              Two Signature Formulations
+            </span>
           </div>
 
           <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
@@ -253,9 +247,9 @@ export function ShopView() {
                       }`}
                     >
                       <div className="flex items-center justify-between border-b border-[#DCE5D8] pb-3">
-                        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#397A50]">
-                          Formulation 0{idx + 1}
-                        </span>
+                        <SectionEyebrow>
+                          {product.productType || "Signature Formulation"}
+                        </SectionEyebrow>
                         {typeof rating === "number" && rating > 0 && (
                           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#174D32]">
                             <StarIcon className="h-3.5 w-3.5 text-[#C59B27]" />
@@ -346,140 +340,12 @@ export function ShopView() {
                 );
               })}
 
-              {/* Guided Side-by-Side Comparison */}
-              {products.length === 2 && (
-                <div id="compare" className="pt-8 border-t border-[#DCE5D8]">
-                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
-                        Guided Comparison
-                      </p>
-                      <h2 className="mt-1 font-display text-2xl sm:text-4xl font-semibold text-[#174D32]">
-                        Which Formulation Fits Your Routine?
-                      </h2>
-                    </div>
-
-                    <div className="inline-flex sm:hidden rounded-full border border-[#DCE5D8] bg-[#F8F5E9] p-1">
-                      {products.map((p, i) => (
-                        <button
-                          key={p._id}
-                          type="button"
-                          onClick={() => setMobileCompareIdx(i)}
-                          className={`flex-1 rounded-full px-3 py-2 text-xs font-semibold transition cursor-pointer ${
-                            mobileCompareIdx === i
-                              ? "bg-[#174D32] text-white"
-                              : "text-[#174D32]"
-                          }`}
-                        >
-                          0{i + 1}. {p.name.split(" ").slice(0, 2).join(" ")}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Desktop Matrix */}
-                  <div className="hidden sm:grid grid-cols-12 border-t border-b border-[#DCE5D8] divide-y divide-[#DCE5D8]">
-                    <div className="col-span-4 py-4 pr-6 text-xs font-semibold uppercase tracking-[0.14em] text-[#4A5D52]">
-                      Attribute
-                    </div>
-                    {products.map((p, i) => (
-                      <div
-                        key={p._id}
-                        className="col-span-4 py-4 px-6 border-l border-[#DCE5D8] font-display text-lg font-semibold text-[#174D32]"
-                      >
-                        0{i + 1}. {p.name}
-                      </div>
-                    ))}
-
-                    <div className="col-span-4 py-4 pr-6 text-sm font-medium text-[#174D32]">
-                      Verified Botanicals
-                    </div>
-                    {products.map((p) => (
-                      <div
-                        key={`${p._id}-botanicals`}
-                        className="col-span-4 py-4 px-6 border-l border-[#DCE5D8] text-sm text-[#4A5D52]"
-                      >
-                        {(p.ingredientCards || []).length > 0
-                          ? (p.ingredientCards || []).slice(0, 4).map((c) => c.title).join(", ")
-                          : "Classical Ayurvedic blend"}
-                      </div>
-                    ))}
-
-                    <div className="col-span-4 py-4 pr-6 text-sm font-medium text-[#174D32]">
-                      Pack Size
-                    </div>
-                    {products.map((p) => (
-                      <div
-                        key={`${p._id}-weight`}
-                        className="col-span-4 py-4 px-6 border-l border-[#DCE5D8] text-sm text-[#4A5D52]"
-                      >
-                        {p.weight ? `${p.weight} ${p.weightUnit || "g"}` : "Standard apothecary jar"}
-                      </div>
-                    ))}
-
-                    <div className="col-span-4 py-4 pr-6 text-sm font-medium text-[#174D32]">
-                      Price
-                    </div>
-                    {products.map((p) => {
-                      const { sellingPrice } = getProductPricing(p);
-                      return (
-                        <div
-                          key={`${p._id}-cost`}
-                          className="col-span-4 py-4 px-6 border-l border-[#DCE5D8] flex items-center justify-between"
-                        >
-                          <span className="font-display text-xl font-semibold text-[#174D32]">
-                            ₹{sellingPrice.toLocaleString("en-IN")}
-                          </span>
-                          <Link
-                            href={`/shop/${p.slug}`}
-                            className="text-xs font-semibold uppercase tracking-[0.14em] text-[#397A50] hover:text-[#174D32]"
-                          >
-                            View &rarr;
-                          </Link>
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {/* Mobile Compact Comparison */}
-                  <div className="sm:hidden border-t border-b border-[#DCE5D8] divide-y divide-[#DCE5D8]">
-                    {(() => {
-                      const activeProduct = products[mobileCompareIdx] || products[0];
-                      const { sellingPrice } = getProductPricing(activeProduct);
-                      return (
-                        <>
-                          <div className="py-3.5 flex justify-between gap-4 text-sm">
-                            <span className="font-medium text-[#174D32]">Botanicals</span>
-                            <span className="text-right text-[#4A5D52]">
-                              {(activeProduct.ingredientCards || [])
-                                .slice(0, 3)
-                                .map((c) => c.title)
-                                .join(", ") || "Classical blend"}
-                            </span>
-                          </div>
-                          <div className="py-3.5 flex justify-between gap-4 text-sm">
-                            <span className="font-medium text-[#174D32]">Daily Fit</span>
-                            <span className="text-right text-[#4A5D52]">
-                              {activeProduct.howToUse?.[0] || "Daily Ayurvedic wellness"}
-                            </span>
-                          </div>
-                          <div className="py-3.5 flex items-center justify-between text-sm">
-                            <span className="font-display text-xl font-semibold text-[#174D32]">
-                              ₹{sellingPrice.toLocaleString("en-IN")}
-                            </span>
-                            <Link
-                              href={`/shop/${activeProduct.slug}`}
-                              className="text-xs font-semibold uppercase tracking-wider text-[#174D32] underline"
-                            >
-                              Full Details &rarr;
-                            </Link>
-                          </div>
-                        </>
-                      );
-                    })()}
-                  </div>
-                </div>
-              )}
+              <TwoProductComparison
+                id="compare"
+                products={products}
+                eyebrow="Guided Comparison"
+                title="Which Formulation Fits Your Routine?"
+              />
             </div>
           )}
         </Container>

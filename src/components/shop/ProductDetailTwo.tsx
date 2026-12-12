@@ -9,9 +9,12 @@ import {
   type ProductDetail,
 } from "@/lib/products";
 import { Container } from "@/components/ui/Container";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { StarIcon } from "@/components/ui/Icons";
 import { ProductGalleryStage } from "./ProductGalleryStage";
 import { ProductPurchaseBox } from "./ProductPurchaseBox";
+import { ProductSpecificationsList } from "./ProductSpecificationsList";
 import { ProductReviewsList } from "./ProductReviewsList";
 import { TwoProductRoutine } from "./TwoProductRoutine";
 import { AyurvedicDisclaimer } from "./AyurvedicDisclaimer";
@@ -40,30 +43,22 @@ export function ProductDetailTwo({ product, relatedProduct }: Props) {
       {/* A. Full-Width Top Typographic Header + 8 / 4 Cinema Stage */}
       <section className="bg-[#174D32] text-white pt-8 pb-16 sm:pt-12 sm:pb-24">
         <Container>
-          <nav aria-label="Breadcrumb" className="mb-8 text-xs font-medium text-[#E9F1E5]/75">
-            <ol className="flex flex-wrap items-center gap-2">
-              <li>
-                <Link href="/" className="hover:text-white">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li>
-                <Link href="/shop" className="hover:text-white">
-                  Shop
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li className="text-white font-semibold">{product.name}</li>
-            </ol>
-          </nav>
+          <Breadcrumb
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Shop", href: "/shop" },
+              { label: product.name },
+            ]}
+            darkTheme
+            className="mb-8"
+          />
 
           {/* Monumental Title Header Row */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end border-b border-white/15 pb-8">
             <div className="lg:col-span-8 space-y-3">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E9F1E5]/80">
-                {product.productType || "Signature Formulation 02"}
-              </p>
+              <SectionEyebrow darkTheme>
+                {product.productType || "Signature Formulation"}
+              </SectionEyebrow>
               <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-semibold text-white leading-[1.06]">
                 {product.name}
               </h1>
@@ -231,14 +226,9 @@ export function ProductDetailTwo({ product, relatedProduct }: Props) {
                         onClick={() => setExpandedHerbIdx(isOpen ? null : idx)}
                         className="w-full py-5 sm:py-6 flex items-center justify-between gap-6 text-left cursor-pointer min-h-11"
                       >
-                        <div className="flex items-baseline gap-4">
-                          <span className="font-display text-sm font-semibold text-[#397A50]">
-                            0{idx + 1}
-                          </span>
-                          <span className="font-display text-xl sm:text-2xl font-semibold text-[#174D32]">
-                            {card.title}
-                          </span>
-                        </div>
+                        <span className="font-display text-xl sm:text-2xl font-semibold text-[#174D32]">
+                          {card.title}
+                        </span>
                         <span className="text-xl text-[#397A50] shrink-0">
                           {isOpen ? "−" : "+"}
                         </span>
@@ -282,26 +272,12 @@ export function ProductDetailTwo({ product, relatedProduct }: Props) {
         <section className="bg-white py-20 sm:py-28">
           <Container className="grid grid-cols-1 gap-14 lg:grid-cols-12">
             {specs.length > 0 && (
-              <div className="lg:col-span-5 space-y-6">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
-                    Formulation Details
-                  </p>
-                  <h2 className="mt-2 font-display text-3xl font-semibold text-[#174D32]">
-                    Specifications
-                  </h2>
-                </div>
-                <dl className="border-t border-b border-[#DCE5D8] divide-y divide-[#DCE5D8]">
-                  {specs.map((spec) => (
-                    <div
-                      key={spec.label}
-                      className="py-4 flex items-center justify-between gap-4 text-sm"
-                    >
-                      <dt className="text-[#4A5D52]">{spec.label}</dt>
-                      <dd className="font-semibold text-[#174D32] text-right">{spec.value}</dd>
-                    </div>
-                  ))}
-                </dl>
+              <div className="lg:col-span-5">
+                <ProductSpecificationsList
+                  specs={specs}
+                  eyebrow="Formulation Details"
+                  title="Specifications"
+                />
               </div>
             )}
 
@@ -316,11 +292,8 @@ export function ProductDetailTwo({ product, relatedProduct }: Props) {
                   </h2>
                 </div>
                 <ol className="border-t border-[#DCE5D8] divide-y divide-[#DCE5D8]">
-                  {product.howToUse.map((step, idx) => (
-                    <li key={`${step}-${idx}`} className="py-5 flex items-baseline gap-5">
-                      <span className="font-display text-lg font-semibold text-[#397A50] shrink-0">
-                        0{idx + 1}
-                      </span>
+                  {product.howToUse.map((step) => (
+                    <li key={step} className="py-5">
                       <p className="text-sm sm:text-base text-[#4A5D52] leading-relaxed">
                         {step}
                       </p>

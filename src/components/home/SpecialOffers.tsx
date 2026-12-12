@@ -48,8 +48,8 @@ export default function SpecialOffers() {
     <section className="bg-[#F8F5E9] py-12 sm:py-16 border-b border-[#DCE5D8]">
       <Container>
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-6 border-b border-[#DCE5D8]">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
-            07 / Seasonal Privileges
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#397A50]">
+            Seasonal Privileges
           </p>
           <p className="text-xs text-[#4A5D52]">
             Active store offers configured directly from KTG Veda

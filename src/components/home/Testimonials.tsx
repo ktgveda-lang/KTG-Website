@@ -78,8 +78,8 @@ export default function Testimonials() {
           {/* Left Featured Story Spotlight (7 columns) */}
           <div className="lg:col-span-7 space-y-8">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
-                06 / Customer Stories
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#397A50]">
+                Customer Stories
               </p>
               <h2 className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#174D32]">
                 Real Stories, Real Relief

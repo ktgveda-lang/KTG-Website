@@ -105,8 +105,8 @@ export default function FaqSection() {
           {/* Left Sticky Editorial Index */}
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28 space-y-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
-                08 / Clarity &amp; Support
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#397A50]">
+                Clarity &amp; Support
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#174D32]">
                 Frequently Asked Questions

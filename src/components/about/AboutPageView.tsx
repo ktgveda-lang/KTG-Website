@@ -5,44 +5,41 @@ import Image from "next/image";
 import Link from "next/link";
 import { getCmsPageBySlug, type CmsPageData } from "@/services/cms";
 import { Container } from "@/components/ui/Container";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { EditorialLedger, type EditorialLedgerItem } from "@/components/ui/EditorialLedger";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import { FadeIn, ImageReveal } from "@/components/ui/Motion";
 
-const CRAFT_STAGES = [
+const CRAFT_STAGES: EditorialLedgerItem[] = [
   {
-    num: "01",
     title: "Ingredient Sourcing",
-    detail:
+    description:
       "We begin with botanicals—seeds, roots, and leaves—sourced for their classical place in traditional Ayurvedic routines rather than convenience or bulk pricing.",
   },
   {
-    num: "02",
     title: "Botanical Selection",
-    detail:
+    description:
       "Every raw herb is inspected for aroma, cleanliness, and natural maturity before it is ever approved for blending.",
   },
   {
-    num: "03",
     title: "Traditional Preparation",
-    detail:
+    description:
       "We respect slow, classical preparation methods that preserve the integrity of whole botanicals without harsh chemical shortcuts.",
   },
   {
-    num: "04",
     title: "Small-Batch Rhythm",
-    detail:
+    description:
       "Instead of warehousing massive runs for months, we prepare controlled small batches so what reaches your home is fresh and consistent.",
   },
   {
-    num: "05",
     title: "Honest Quality Checks",
-    detail:
+    description:
       "Every batch undergoes visual, sensory, and weight verification—and we publish clear ingredient details so nothing is hidden behind vague labels.",
   },
   {
-    num: "06",
     title: "Protective Packaging & Care",
-    detail:
+    description:
       "Sealed carefully to protect botanical potency in transit, and backed by responsive human support from dispatch to delivery.",
   },
 ];
@@ -91,19 +88,11 @@ export function AboutPageView() {
       {/* ACT I — Text-First Editorial Manifesto Opening */}
       <section className="bg-[#F8F5E9] pt-8 pb-16 sm:pt-12 sm:pb-24 border-b border-[#DCE5D8]">
         <Container>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DCE5D8] pb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#397A50]">
-            <nav aria-label="Breadcrumb">
-              <ol className="flex items-center gap-2 text-[#4A5D52]">
-                <li>
-                  <Link href="/" className="hover:text-[#174D32]">
-                    Home
-                  </Link>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li className="text-[#174D32]">About Us</li>
-              </ol>
-            </nav>
-            <span className="hidden sm:inline">KTG Veda &middot; Provenance &amp; Philosophy</span>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DCE5D8] pb-4">
+            <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
+            <span className="hidden sm:inline text-sm font-semibold uppercase tracking-[0.16em] text-[#397A50]">
+              KTG Veda &middot; Provenance &amp; Philosophy
+            </span>
           </div>
 
           <div className="mt-10 sm:mt-16 max-w-5xl">
@@ -123,14 +112,14 @@ export function AboutPageView() {
 
           <div className="mt-12 sm:mt-16">
             <ImageReveal immediate>
-              <div className="relative aspect-[16/10] sm:aspect-[21/9] w-full overflow-hidden rounded-[2rem] border border-[#DCE5D8] bg-[#E9F1E5]">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[2rem] border border-[#DCE5D8] bg-[#F8F5E9]">
                 <Image
                   src="/images/hero-ayurveda.jpg"
                   alt="KTG Veda Ayurvedic herbs and traditional botanical preparation"
                   fill
                   priority
                   sizes="100vw"
-                  className="object-contain p-2"
+                  className="object-contain"
                 />
               </div>
             </ImageReveal>
@@ -138,14 +127,12 @@ export function AboutPageView() {
         </Container>
       </section>
 
-      {/* ACT II — The Beginning & The Problem (4 / 8 Sticky Reading Column) */}
+      {/* ACT II — The Beginning & The Problem */}
       <section className="bg-white py-20 sm:py-28">
         <Container>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16 items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
-                01 / Why We Started
-              </p>
+              <SectionEyebrow>Why We Started</SectionEyebrow>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#174D32] leading-tight">
                 Too much noise. Too little patience.
               </h2>
@@ -180,13 +167,11 @@ export function AboutPageView() {
         </Container>
       </section>
 
-      {/* ACT III — The Founder's Note (Immersive Deep Forest Band) */}
+      {/* ACT III — A Note From the Makers */}
       <section className="bg-[#174D32] text-white py-24 sm:py-32">
         <Container>
           <FadeIn className="mx-auto max-w-3xl space-y-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E9F1E5]/75">
-              02 / A Note From the Makers
-            </p>
+            <SectionEyebrow darkTheme>A Note From the Makers</SectionEyebrow>
 
             <blockquote className="font-display text-2xl sm:text-4xl lg:text-[2.65rem] font-normal leading-[1.2] text-[#F8F5E9]">
               &ldquo;We didn&rsquo;t want to launch twenty products and hope one worked. We
@@ -213,19 +198,14 @@ export function AboutPageView() {
         </Container>
       </section>
 
-      {/* ACT IV — Depth Over Volume (5 / 7 Typographic Anchor) */}
+      {/* ACT IV — Depth Over Volume */}
       <section className="bg-[#F8F5E9] py-20 sm:py-28 border-b border-[#DCE5D8]">
         <Container>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14 items-center">
             <div className="lg:col-span-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
-                03 / Why Only Two Products
-              </p>
-              <p className="mt-4 font-display text-7xl sm:text-8xl lg:text-9xl font-semibold text-[#174D32] leading-none">
-                02
-              </p>
-              <p className="mt-3 font-display text-xl sm:text-2xl text-[#174D32]">
-                Signature formulations. Nothing more.
+              <SectionEyebrow>Why Only Two Products</SectionEyebrow>
+              <p className="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#174D32] leading-tight">
+                Two signature formulations. Nothing more.
               </p>
             </div>
 
@@ -247,60 +227,40 @@ export function AboutPageView() {
         </Container>
       </section>
 
-      {/* ACT V — Craftsmanship Journey (4 / 8 Sticky Image + 6-Stage Ledger) */}
+      {/* ACT V — Craftsmanship Journey */}
       <section className="bg-white py-20 sm:py-28">
         <Container>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
               <div className="space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
-                  04 / From Seed to Jar
-                </p>
+                <SectionEyebrow>From Seed to Jar</SectionEyebrow>
                 <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#174D32] leading-tight">
                   How care becomes a finished blend.
                 </h2>
               </div>
 
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] border border-[#DCE5D8] bg-[#E9F1E5]">
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[2rem] border border-[#DCE5D8] bg-[#F8F5E9]">
                 <Image
-                  src="/images/hero-ayurveda.jpg"
+                  src="/images/hero-ayurveda-portrait.jpg"
                   alt="Small-batch Ayurvedic formulation craft at KTG Veda"
                   fill
                   sizes="(max-width: 1024px) 100vw, 32vw"
-                  className="object-contain p-2"
+                  className="object-contain"
                 />
               </div>
             </div>
 
-            <div className="lg:col-span-8 border-t border-b border-[#DCE5D8] divide-y divide-[#DCE5D8]">
-              {CRAFT_STAGES.map((stage) => (
-                <FadeIn key={stage.num}>
-                  <div className="py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
-                    <span className="sm:col-span-2 font-display text-2xl font-semibold text-[#397A50]">
-                      {stage.num}
-                    </span>
-                    <div className="sm:col-span-10 space-y-2">
-                      <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#174D32]">
-                        {stage.title}
-                      </h3>
-                      <p className="text-sm sm:text-base text-[#4A5D52] leading-relaxed">
-                        {stage.detail}
-                      </p>
-                    </div>
-                  </div>
-                </FadeIn>
-              ))}
+            <div className="lg:col-span-8">
+              <EditorialLedger items={CRAFT_STAGES} />
             </div>
           </div>
         </Container>
       </section>
 
-      {/* ACT VI — Open Transparency Ledger (Zero Cards, Zero Checkmarks) */}
+      {/* ACT VI — Open Transparency Ledger */}
       <section className="bg-[#E9F1E5]/45 py-20 sm:py-24 border-y border-[#DCE5D8]">
         <Container>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
-            05 / Our Unspoken Standard
-          </p>
+          <SectionEyebrow>Our Unspoken Standard</SectionEyebrow>
 
           <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-12">
             {TRANSPARENCY_PILLARS.map((item) => (
@@ -317,13 +277,11 @@ export function AboutPageView() {
         </Container>
       </section>
 
-      {/* ACT VII — Quiet Editorial Closing & Invitation (No Sales Box) */}
+      {/* ACT VII — Quiet Editorial Closing & Invitation */}
       <section className="bg-[#F8F5E9] py-24 sm:py-32">
         <Container>
           <div className="mx-auto max-w-3xl text-center space-y-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
-              An Invitation
-            </p>
+            <SectionEyebrow>An Invitation</SectionEyebrow>
             <h2 className="font-display text-3xl sm:text-5xl font-semibold text-[#174D32] leading-[1.12]">
               Wellness is built in the quiet decision to care for yourself—morning after
               morning.

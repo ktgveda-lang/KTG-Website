@@ -70,8 +70,8 @@ export default function NewsletterSection() {
         <Container>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-6 space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#397A50]">
-                09 / Wellness Journal
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#397A50]">
+                Wellness Journal
               </p>
               <h2 className="font-display text-2xl sm:text-4xl font-semibold tracking-tight text-[#174D32]">
                 Stay Connected with KTG Veda
